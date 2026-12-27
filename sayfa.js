@@ -8,6 +8,13 @@ const defne = KISILER.find((k) => k.id === "defne");
 const pencere = sec("paylasim");
 const PORTRE = { can: "/gorsel/afis-can.webp", defne: "/gorsel/afis-defne.webp", nisan: "/gorsel/afis-nisan-sonuc.webp" };
 
+// Sonuç ekranının ve kartların görselleri ilk puandan sonra iner; sonuç açılınca boş yer kalmaz.
+let onYuklenen = null;
+function gorselleriIndir() {
+  onYuklenen ??= [...Object.values(PORTRE), "/gorsel/afis-kuslar.webp", "/gorsel/afis-kiyi.webp", "/gorsel/kart-logo.webp"]
+    .map((yol) => Object.assign(new Image(), { src: yol }));
+}
+
 let oyun = yeniOyun();
 let sonSonuc = null;
 let bicim = "story";
@@ -69,6 +76,7 @@ function puanVer(puan) {
     ilerle();
     return;
   }
+  gorselleriIndir();
   const onun = defne.puanlar[y.id];
   const yorum = karsilastirma(y, puan, defne);
   sec("yanit-baslik").textContent = y.ad;
@@ -107,6 +115,7 @@ function sonucuAc() {
     sec("uyum-birinci").dataset.kisi = ilk.id;
     sec("uyum-kisi").textContent = ilk.ad;
     sec("uyum-yuzde").textContent = ilk.yuzde;
+    sec("uyum-portre").loading = "eager";
     sec("uyum-portre").src = PORTRE[ilk.id];
     ["ikinci", "ucuncu"].forEach((yer, i) => {
       sec(`uyum-${yer}-kisi`).textContent = digerleri[i].ad;
