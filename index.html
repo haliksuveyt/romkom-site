@@ -4,153 +4,232 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Romkom</title>
+  <title>Romkom: dizi, film ve oyun zevkini paylaşan insanlarla tanış</title>
   <meta name="description" content="Dizi, film ve oyun zevkini paylaşan insanlarla tanış.">
+  <link rel="canonical" href="https://romkom.app/">
+  <meta name="theme-color" content="#e7bfaf">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Romkom">
   <meta property="og:description" content="Dizi, film ve oyun zevkini paylaşan insanlarla tanış.">
   <meta property="og:image" content="https://romkom.app/gorsel/paylasim.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Breaking Bad puan karşılaştırması: Sen 9, Defne 10">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:url" content="https://romkom.app/">
   <link rel="icon" type="image/png" sizes="48x48" href="/gorsel/simge-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/gorsel/simge-180.png">
   <link rel="preload" href="/yazi/romkom-siyah.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/ana.css">
-  <script src="/sayfa.js" defer></script>
+  <link rel="stylesheet" href="/oyun.css">
+  <link rel="stylesheet" href="/bolumler.css">
+  <link rel="modulepreload" href="/oyun.js">
+  <link rel="modulepreload" href="/uyum.js">
+  <link rel="modulepreload" href="/paylas.js">
+  <link rel="modulepreload" href="/kart.js">
+  <script type="module" src="/sayfa.js"></script>
 </head>
 <body>
   <main>
     <section class="oyun" id="oyun" data-renk="gul">
       <header class="ust">
-        <span class="logo" role="img" aria-label="Romkom"></span>
-        <p>Yakında App Store'da</p>
+        <h1><span class="logo" role="img" aria-label="Romkom"></span></h1>
+        <p>Yakında App Store’da</p>
       </header>
-      <h1>Dizi, film ve oyun zevkini paylaşan insanlarla tanış.</h1>
-
       <div id="oyun-alani" hidden>
-        <div id="soru">
-          <h2 class="yapim" id="yapim" tabindex="-1"></h2>
-          <p class="soru-satiri" id="puan-sorusu">Kaç verirsin?</p>
-          <div class="rakamlar" id="rakamlar" role="group" aria-labelledby="yapim puan-sorusu">
-            <button type="button" value="1">1</button>
-            <button type="button" value="2">2</button>
-            <button type="button" value="3">3</button>
-            <button type="button" value="4">4</button>
-            <button type="button" value="5">5</button>
-            <button type="button" value="6">6</button>
-            <button type="button" value="7">7</button>
-            <button type="button" value="8">8</button>
-            <button type="button" value="9">9</button>
-            <button type="button" value="10">10</button>
+        <div id="soru" aria-labelledby="yapim">
+          <div class="soru-giris">
+            <p class="oyun-tanitim">Dizi, film ve oyun zevkini paylaşan insanlarla tanış.</p>
+            <p class="oyun-yonerge">Beş yapımı puanla, zevk uyumunu gör.</p>
           </div>
-          <button class="duz gec" id="gec" type="button">İzlemedim</button>
+          <h2 class="yapim" id="yapim" tabindex="-1"><span>Breaking</span> <span>Bad</span></h2>
+          <div class="soru-kumanda">
+            <p class="soru-satiri" id="puan-sorusu">Kaç verirsin?</p>
+            <p class="oyun-ilerleme" id="soru-ilerleme">0 / 5 puan</p>
+            <div class="rakamlar" id="rakamlar" role="group" aria-labelledby="yapim puan-sorusu">
+              <button type="button" value="1">1</button>
+              <button type="button" value="2">2</button>
+              <button type="button" value="3">3</button>
+              <button type="button" value="4">4</button>
+              <button type="button" value="5">5</button>
+              <button type="button" value="6">6</button>
+              <button type="button" value="7">7</button>
+              <button type="button" value="8">8</button>
+              <button type="button" value="9">9</button>
+              <button type="button" value="10">10</button>
+            </div>
+            <button class="gec" id="gec" type="button">İzlemedim</button>
+          </div>
         </div>
-        <div id="yanit" hidden>
-          <div class="karsilastir" id="karsilastir">
-            <div><span id="senin-puanin"></span><b>Sen</b></div>
-            <div class="defnenin"><span id="defnenin-puani"></span><b>Defne</b></div>
+        <div id="yanit" aria-labelledby="yanit-baslik" hidden>
+          <div class="yanit-ust">
+            <h2 id="yanit-baslik" tabindex="-1">Puan karşılaştırması</h2>
+            <p class="oyun-ilerleme" id="yanit-ilerleme">0 / 5 puan</p>
           </div>
-          <p class="yorum" id="yorum"></p>
-          <button class="sonraki" id="sonraki" type="button">Sıradaki</button>
+          <div class="yanit-ana">
+            <div class="karsilastir" id="karsilastir">
+              <div><span id="senin-puanin"></span><b>Sen</b></div>
+              <div><span id="defnenin-puani"></span><b id="yanit-kisi">Defne</b></div>
+            </div>
+            <p class="yorum" id="yorum"></p>
+            <button class="oyun-dugme birincil sonraki" id="sonraki" type="button">Sıradaki</button>
+          </div>
+        </div>
+        <div id="sonuc" aria-labelledby="sonuc-baslik" hidden>
+          <div class="sonuc-afis">
+            <div class="uyum-birinci" id="uyum-birinci" data-kisi="can">
+              <div class="uyum-metin">
+                <strong id="uyum-kisi">Can</strong>
+                <p class="uyum-oran"><span class="uyum-isaret">%</span><strong id="uyum-yuzde">73</strong></p>
+                <p class="uyum-etiket">Zevk uyumu</p>
+              </div>
+              <img class="uyum-portre" id="uyum-portre" src="/gorsel/afis-can.webp" width="900" height="900" alt="" loading="lazy" decoding="async">
+            </div>
+            <h2 id="sonuc-baslik" tabindex="-1">İkiniz de Breaking Bad’i çok beğenmişsiniz.</h2>
+            <p id="uyum-ortak">5 yapımın 4’ünde aynı fikirdesiniz.</p>
+            <div class="uyum-eksik" id="uyum-eksik" hidden>
+              <div>
+                <p class="oyun-ilerleme" id="sonuc-ilerleme">0 / 5 puan</p>
+                <p>Zevk uyumunu görmek için en az dört yapımı puanla.</p>
+              </div>
+              <img class="uyum-portre" src="/gorsel/afis-marti.webp" width="1440" height="1086" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="sonuc-islemler">
+              <button class="oyun-dugme birincil" id="sonuc-paylas" type="button">Sonucu paylaş</button>
+              <button class="oyun-dugme ikincil" id="yeniden-basla" type="button">Yeniden başla</button>
+            </div>
+            <p class="uyum-diger" id="uyum-diger">
+              <span class="ekran-okuyucu">Diğer zevk uyumları:</span>
+              <span><span id="uyum-ikinci-kisi">Defne</span> <strong id="uyum-ikinci-yuzde">%39</strong></span>
+              <span><span id="uyum-ucuncu-kisi">Nisan</span> <strong id="uyum-ucuncu-yuzde">%27</strong></span>
+            </p>
+          </div>
+          <div class="sonuc-alt">
+            <p class="sonuc-puan-etiketi" id="sonuc-puan-etiketi" hidden>Puanların</p>
+            <ul class="sonuc-puanlar" id="sonuc-puanlar" aria-labelledby="sonuc-puan-etiketi" hidden></ul>
+            <p class="oyun-notu" id="oyun-notu">Profiller temsilidir. Puanların kaydedilmez.</p>
+          </div>
         </div>
         <p class="ekran-okuyucu" id="duyuru" aria-live="polite" aria-atomic="true"></p>
       </div>
 
       <div id="oyun-metni">
-        <p class="soru-satiri">Kaç verirsin?</p>
-        <div class="ornekler">
-          <article data-renk="gul" data-satir="Breaking|Bad" data-orta="Puanlarınız birbirine yakın." data-dusuk="Defne bu diziyi daha çok beğenmiş." data-mesaj="Breaking Bad'e neden {n} verdin?">
-            <h2>Breaking Bad</h2><strong>10</strong>
-            <p>İkiniz de çok beğenmişsiniz.</p>
-          </article>
-          <article data-renk="bal" data-satir="Interstellar" data-orta="Puanlarınız birbirine yakın." data-yuksek="Sen bu filmi daha çok beğenmişsin." data-dusuk="Defne bu filmi daha çok beğenmiş." data-mesaj="Interstellar'a neden {n} verdin?">
-            <h2>Interstellar</h2><strong>5</strong>
-            <p>Benzer düşünüyorsunuz.</p>
-          </article>
-          <article data-renk="leylak" data-satir="Aşk-ı|Memnu" data-orta="Puanlarınız birbirine yakın." data-dusuk="Defne bu diziyi daha çok beğenmiş." data-mesaj="Aşk-ı Memnu'ya neden {n} verdin?">
-            <h2>Aşk-ı Memnu</h2><strong>9</strong>
-            <p>İkiniz de çok beğenmişsiniz.</p>
-          </article>
-          <article data-renk="adacayi" data-satir="Dark" data-orta="Puanlarınız birbirine yakın." data-dusuk="Bu dizide farklı düşünüyorsunuz." data-mesaj="Dark'a neden {n} verdin?">
-            <h2>Dark</h2><strong>10</strong>
-            <p>Ortak bir favoriniz var.</p>
-          </article>
-          <article data-renk="mavi" data-oyun data-satir="It Takes|Two" data-orta="Puanlarınız birbirine yakın." data-dusuk="Defne bu oyunu daha çok beğenmiş." data-mesaj="It Takes Two'ya neden {n} verdin?">
-            <h2>It Takes Two</h2><strong>8</strong>
-            <p>İkiniz de bu oyunu beğenmişsiniz.</p>
-          </article>
+        <div class="soru-giris">
+          <p class="oyun-tanitim">Dizi, film ve oyun zevkini paylaşan insanlarla tanış.</p>
+          <p class="oyun-yonerge">Romkom’da yapımlara verdiğin puanlarla zevk uyumunu görebilirsin.</p>
         </div>
+        <h2 class="yapim" data-olcu="acilis"><span>Breaking</span> <span>Bad</span></h2>
+        <p class="ornek-puan">Defne’nin örnek puanı <strong>10</strong> / 10</p>
       </div>
     </section>
 
-    <section class="sonuc" aria-labelledby="defne-baslik">
-      <div class="defne-afisi">
-        <h2 id="defne-baslik" tabindex="-1">Dark'ı izledin mi?</h2>
-        <img src="/gorsel/defne.webp" width="1100" height="1032" alt="Defne'nin noktalı baskı portresi" decoding="async">
-        <p class="cay" id="cevabin">Evet, iki kez izledim.</p>
+    <section class="rk-ekranlar" aria-labelledby="rk-ekranlar-baslik">
+      <h2 class="rk-son-baslik" id="rk-ekranlar-baslik">Puan ver, ortak zevkleri keşfet</h2>
+      <figure class="rk-ekran-puanlama">
+        <figcaption>Günün üçlüsü</figcaption>
+        <picture>
+          <source media="(min-width: 48rem)" srcset="/gorsel/bolum-puanlama-sahne.webp" width="1206" height="693">
+          <img src="/gorsel/bolum-uygulama-puanlama.webp" width="1206" height="1515" alt="Günün üçlüsünde Among Us, Avrupa Yakası ve Interstellar." loading="lazy" decoding="async">
+        </picture>
+      </figure>
+      <div class="rk-ekran-duzeni">
+        <figure>
+          <figcaption>Ortak yapımlar ve puanlar</figcaption>
+          <img src="/gorsel/bolum-ortak-yapimlar.webp" width="1206" height="945" alt="Ortak yapımlar ekranı. Dark için senin puanın 9, Defne’nin puanı 10." loading="lazy" decoding="async">
+        </figure>
+        <figure>
+          <figcaption>Karşılıklı beğeniyle sohbet başlar</figcaption>
+          <img src="/gorsel/bolum-sohbet-dark.webp" width="1206" height="1657" alt="Defne’yle Dark üzerine örnek sohbet. Diziyi izlerken tuttukları notlardan söz ediyorlar." loading="lazy" decoding="async">
+        </figure>
       </div>
-      <div class="sonuc-alti">
-        <p>Karşılıklı beğeni olduğunda sohbet başlar.</p>
-        <p>Defne örnek bir profildir. Bu sayfada verdiğin puanlar kaydedilmez.</p>
+    </section>
+
+    <section class="rk-profiller" aria-labelledby="rk-profiller-baslik">
+      <h2 class="ekran-okuyucu" id="rk-profiller-baslik">Profiller ve puanları</h2>
+      <div class="rk-portreler">
+        <article class="rk-portre rk-portre-defne">
+          <picture>
+            <source media="(min-width: 48rem)" srcset="/gorsel/bolum-defne-genis.webp" width="1170" height="1098">
+            <img src="/gorsel/bolum-profil-defne.webp" width="1040" height="976" alt="Defne’nin vapur iskelesinde çizilmiş portresi" loading="lazy" decoding="async">
+          </picture>
+          <div class="rk-portre-metni">
+            <h3>Defne</h3>
+            <p>Dark’a 10 verdi.</p>
+            <p class="rk-portre-uyum" data-kisi="defne"></p>
+          </div>
+        </article>
+        <article class="rk-portre rk-portre-can">
+          <img src="/gorsel/bolum-profil-can.webp" width="900" height="900" alt="Can’ın çizilmiş portresi" loading="lazy" decoding="async">
+          <div class="rk-portre-metni">
+            <h3>Can</h3>
+            <p>Interstellar’a 10 verdi.</p>
+            <p class="rk-portre-uyum" data-kisi="can"></p>
+          </div>
+        </article>
+        <article class="rk-portre rk-portre-nisan">
+          <picture>
+            <source media="(min-width: 48rem)" srcset="/gorsel/bolum-nisan-portre.webp" width="823" height="1098">
+            <img src="/gorsel/bolum-profil-nisan.webp" width="880" height="826" alt="Nisan’ın deniz kıyısındaki çizilmiş portresi" loading="lazy" decoding="async">
+          </picture>
+          <div class="rk-portre-metni">
+            <h3>Nisan</h3>
+            <p>It Takes Two’ya 10 verdi.</p>
+            <p class="rk-portre-uyum" data-kisi="nisan"></p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="kisiler" aria-label="Can ve Nisan">
-      <article class="kisi can">
-        <h2>Can</h2>
-        <p>Favori filmi Interstellar. Şu an Dark izliyor.</p>
-        <img src="/gorsel/can.webp" width="900" height="900" alt="Can'ın noktalı baskı portresi" loading="lazy" decoding="async">
-      </article>
-      <article class="kisi nisan">
-        <h2>Nisan</h2>
-        <p>It Takes Two için oyun arkadaşı arıyor.</p>
-        <img src="/gorsel/nisan.webp" width="900" height="845" alt="Nisan'ın noktalı baskı portresi" loading="lazy" decoding="async">
-      </article>
+    <section class="rk-besli" aria-labelledby="besli-baslik">
+      <div class="rk-besli-giris">
+        <h2 class="rk-son-baslik" id="besli-baslik">Can’ın Top 5 listesi</h2>
+        <p>Kendi Top 5 listeni oluşturabilirsin.</p>
+      </div>
+      <ol id="besli">
+        <li>Interstellar</li>
+        <li>Minecraft</li>
+        <li>Breaking Bad</li>
+        <li>Game of Thrones</li>
+        <li>Dark</li>
+      </ol>
     </section>
 
-    <section class="duvar" aria-labelledby="duvar-baslik">
-      <h2 id="duvar-baslik">İzlediklerini ve oynadıklarını puanla, Top 5 listeni oluştur.</h2>
-      <ul id="puan-duvari">
-        <li>Gibi <strong data-puan="10">10</strong></li>
-        <li>Ezel <strong data-puan="8">8</strong></li>
-        <li>Fleabag <strong data-puan="10">10</strong></li>
-        <li>The Bear <strong data-puan="9">9</strong></li>
-        <li>Severance <strong data-puan="9">9</strong></li>
-        <li>Şahsiyet <strong data-puan="9">9</strong></li>
-        <li>Past Lives <strong data-puan="9">9</strong></li>
-        <li>La La Land <strong data-puan="6">6</strong></li>
-        <li>Her <strong data-puan="8">8</strong></li>
-        <li>G.O.R.A. <strong data-puan="10">10</strong></li>
-        <li>Avrupa Yakası <strong data-puan="9">9</strong></li>
-        <li>Bir Başkadır <strong data-puan="7">7</strong></li>
-        <li>Before Sunrise <strong data-puan="10">10</strong></li>
-        <li>Aftersun <strong data-puan="9">9</strong></li>
-        <li>Minecraft <strong data-puan="8">8</strong></li>
-        <li>Unpacking <strong data-puan="9">9</strong></li>
-        <li>The Idol <strong data-puan="2">2</strong></li>
-        <li>Stranger Things <strong data-puan="7">7</strong></li>
-        <li>Game of Thrones <strong data-puan="9">9</strong></li>
-        <li>Journey <strong data-puan="10">10</strong></li>
-        <li>Normal People <strong data-puan="8">8</strong></li>
-        <li>Harry Potter ve Felsefe Taşı <strong data-puan="8">8</strong></li>
-        <li>Life is Strange <strong data-puan="7">7</strong></li>
-        <li>Aşk Tesadüfleri Sever <strong data-puan="6">6</strong></li>
-      </ul>
-    </section>
-
-    <section class="sorular" aria-label="Sorular">
+    <section class="rk-sss" aria-labelledby="rk-sss-baslik">
+      <h2 class="rk-son-baslik" id="rk-sss-baslik">Sık sorulan sorular</h2>
       <dl>
-        <div><dt>Romkom ne zaman çıkacak?</dt><dd>Yakında App Store'da yayınlanacak.</dd></div>
-        <div><dt>Android sürümü olacak mı?</dt><dd>Hayır, sadece iOS.</dd></div>
-        <div><dt>Fotoğraf eklemek zorunlu mu?</dt><dd>Hayır, zorunlu değil.</dd></div>
-        <div><dt>Beğendiğim kişi bunu görür mü?</dt><dd>Yalnızca o da seni beğenirse.</dd></div>
+        <div><dt>Romkom ne zaman çıkacak?</dt><dd>Yakında App Store’da yayınlanacak.</dd></div>
+        <div><dt>Android sürümü olacak&nbsp;mı?</dt><dd>Hayır, sadece iOS.</dd></div>
+        <div><dt>Fotoğraf eklemek zorunlu&nbsp;mu?</dt><dd>Hayır, zorunlu değil.</dd></div>
+        <div><dt>Beğendiğim kişi bunu görür&nbsp;mü?</dt><dd>Yalnızca o da seni beğenirse.</dd></div>
         <div><dt>Birini engelleyebilir miyim?</dt><dd>Evet, profilinden veya sohbetten engelleyebilirsin.</dd></div>
-        <div><dt>Bilgilerim satılıyor mu?</dt><dd>Hayır, bilgilerin satılmaz.</dd></div>
+        <div><dt>Bilgilerim satılıyor&nbsp;mu?</dt><dd>Hayır, bilgilerin satılmaz.</dd></div>
       </dl>
     </section>
   </main>
-  <footer class="kapanis">
+  <footer class="rk-kapanis">
     <h2>Yakında.</h2>
-    <img src="/gorsel/eller.webp" width="1170" height="1011" alt="Çay bardaklarını tokuşturan iki el" loading="lazy" decoding="async">
+    <div class="rk-kapanis-gorsel">
+      <img src="/gorsel/eller.webp" width="1170" height="1011" alt="Çay bardaklarını tokuşturan iki el" loading="lazy" decoding="async">
+    </div>
   </footer>
+  <dialog class="paylasim" id="paylasim" aria-labelledby="paylasim-baslik">
+    <header class="paylasim-ust">
+      <h2 id="paylasim-baslik">Sonucunu paylaş</h2>
+      <button id="paylasim-kapat" type="button">Kapat</button>
+    </header>
+    <div class="paylasim-icerik">
+      <div class="paylasim-bicim" id="paylasim-bicim" role="group" aria-label="Görsel biçimi">
+        <button type="button" value="story" aria-pressed="true">Hikâye</button>
+        <button type="button" value="gonderi" aria-pressed="false">Gönderi</button>
+      </div>
+      <div class="paylasim-onizleme" id="paylasim-onizleme" data-bicim="story"></div>
+      <div class="paylasim-islemler">
+        <button class="oyun-dugme birincil" id="paylasim-paylas" type="button" hidden>Paylaş</button>
+        <button class="oyun-dugme birincil" id="paylasim-indir" type="button" disabled>Görseli indir</button>
+      </div>
+      <p id="paylasim-durum" role="status"></p>
+    </div>
+  </dialog>
 </body>
 </html>

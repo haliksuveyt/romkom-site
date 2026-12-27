@@ -1,0 +1,85 @@
+// Oyunun kuralları ve metinleri; ekrana dokunmaz. Testi: node --test araclar/
+import { uyum } from "./uyum.js";
+
+export const HEDEF = 5;
+
+// adI / adE: adın belirtme ve yönelme hâli.
+export const YAPIMLAR = [
+  { id: "breaking-bad", ad: "Breaking Bad", satir: ["Breaking", "Bad"], tur: "dizi", renk: "gul", adI: "Breaking Bad’i", adE: "Breaking Bad’e" },
+  { id: "interstellar", ad: "Interstellar", satir: ["Interstellar"], tur: "film", renk: "bal", adI: "Interstellar’ı", adE: "Interstellar’a" },
+  { id: "ask-i-memnu", ad: "Aşk-ı Memnu", satir: ["Aşk-ı", "Memnu"], tur: "dizi", renk: "leylak", adI: "Aşk-ı Memnu’yu", adE: "Aşk-ı Memnu’ya" },
+  { id: "dark", ad: "Dark", satir: ["Dark"], tur: "dizi", renk: "adacayi", adI: "Dark’ı", adE: "Dark’a" },
+  { id: "it-takes-two", ad: "It Takes Two", satir: ["It Takes", "Two"], tur: "oyun", renk: "mavi", adI: "It Takes Two’yu", adE: "It Takes Two’ya" },
+  { id: "game-of-thrones", ad: "Game of Thrones", satir: ["Game of", "Thrones"], tur: "dizi", renk: "gul", adI: "Game of Thrones’u", adE: "Game of Thrones’a" },
+  { id: "titanic", ad: "Titanic", satir: ["Titanic"], tur: "film", renk: "mavi", adI: "Titanic’i", adE: "Titanic’e" },
+  { id: "minecraft", ad: "Minecraft", satir: ["Minecraft"], tur: "oyun", renk: "adacayi", adI: "Minecraft’ı", adE: "Minecraft’a" },
+  { id: "gibi", ad: "Gibi", satir: ["Gibi"], tur: "dizi", renk: "bal", adI: "Gibi’yi", adE: "Gibi’ye" },
+];
+
+const puanla = (...p) => Object.fromEntries(YAPIMLAR.map((y, i) => [y.id, p[i]]));
+
+// Örnek kişiler. Puanları, ziyaretçilerin sonucu üçü arasında dağılsın diye seçildi.
+export const KISILER = [
+  { id: "defne", ad: "Defne", adDen: "Defne’den", puanlar: puanla(10, 5, 9, 10, 8, 7, 3, 6, 10) },
+  { id: "can", ad: "Can", adDen: "Can’dan", puanlar: puanla(9, 10, 3, 8, 6, 9, 4, 10, 8) },
+  { id: "nisan", ad: "Nisan", adDen: "Nisan’dan", puanlar: puanla(5, 8, 7, 4, 10, 3, 9, 9, 6) },
+];
+
+export const yeniOyun = () => ({ sira: 0, puanlar: {} });
+export const verilen = (o) => Object.keys(o.puanlar).length;
+export const bitti = (o) => verilen(o) >= HEDEF || o.sira >= YAPIMLAR.length;
+export const yapim = (o) => YAPIMLAR[o.sira];
+
+/** puan null ise yapım geçilir, yerine sıradaki gelir. */
+export function cevapla(o, puan) {
+  if (bitti(o)) return o;
+  if (puan !== null && !(Number.isInteger(puan) && puan >= 1 && puan <= 10)) throw new RangeError(`geçersiz puan: ${puan}`);
+  return { sira: o.sira + 1, puanlar: puan === null ? o.puanlar : { ...o.puanlar, [yapim(o).id]: puan } };
+}
+
+/** Tek yapımda iki puanın karşılaştırması. */
+export function karsilastirma(y, sen, kisi) {
+  const fark = sen - kisi.puanlar[y.id];
+  if (fark === 0) return `İkiniz de ${y.adE} ${sen} vermişsiniz.`;
+  if (Math.abs(fark) === 1) return "Puanlarınız birbirine çok yakın.";
+  return fark > 0 ? `${y.adI} ${kisi.adDen} daha çok beğenmişsin.` : `${kisi.ad} ${y.adI} senden daha çok beğenmiş.`;
+}
+
+/** "4’ünde", "10’unda": MatchLine.swift TurkishNumber.among ile aynı. */
+export function arasinda(n) {
+  const bir = ["", "inde", "sinde", "ünde", "ünde", "inde", "sında", "sinde", "inde", "unda"];
+  return `${n}’${n % 10 ? bir[n % 10] : n === 10 ? "unda" : "ında"}`;
+}
+
+/** Aynı bulgunun iki söylenişi: ekranda ziyaretçiye, paylaşım kartında onun ağzından. */
+function bulgu(ortak) {
+  const ad = (o) => YAPIMLAR.find((y) => y.id === o.yapim);
+  const enYuksek = [...ortak].sort((x, y) => y.a + y.b - x.a - x.b).find((o) => Math.min(o.a, o.b) >= 8);
+  if (enYuksek) return [`İkiniz de ${ad(enYuksek).adI} çok beğenmişsiniz.`, `${ad(enYuksek).adI} ikimiz de çok beğendik.`];
+  const enDusuk = [...ortak].sort((x, y) => x.a + x.b - y.a - y.b).find((o) => Math.max(o.a, o.b) <= 4);
+  if (enDusuk) return [`İkiniz de ${ad(enDusuk).adI} beğenmemişsiniz.`, `${ad(enDusuk).adI} ikimiz de beğenmedik.`];
+  const enYakin = [...ortak].sort((x, y) => x.fark - y.fark)[0];
+  return enYakin?.fark <= 1
+    ? [`En yakın puanları ${ad(enYakin).adE} vermişsiniz.`, `En yakın puanları ${ad(enYakin).adE} verdik.`]
+    : ["Zevkleriniz birbirinden farklı.", "Zevklerimiz birbirinden farklı."];
+}
+
+/** Kişiler en uyumlu önce. Yüzde için yeterli puan yoksa yuzde null, sıra KISILER sırasıdır. */
+export function sonuc(o) {
+  const kisiler = KISILER.map((k) => {
+    const u = uyum(o.puanlar, k.puanlar);
+    // Uygulamadaki kural: düşük yüzde "çoğunda aynı fikirdesiniz" ile çelişmesin (MatchLine.make). Sitede azınlık da yazılmaz.
+    const celisir = u.yuzde !== null && u.yuzde <= 55 && u.ayni * 10 >= u.toplam * 7;
+    const [baslik, kartBasligi] = bulgu(u.ortak);
+    return {
+      id: k.id, ad: k.ad, yuzde: u.yuzde, toplam: u.toplam, ayni: u.ayni, baslik, kartBasligi,
+      satir: u.yuzde === null || celisir || u.ayni * 2 < u.toplam ? "" : `${u.toplam} yapımın ${arasinda(u.ayni)} aynı fikirdesiniz.`,
+    };
+  }).sort((x, y) => (y.yuzde ?? 0) - (x.yuzde ?? 0));
+  const enYakin = KISILER.find((k) => k.id === kisiler[0].id);
+  return {
+    bilinmiyor: kisiler[0].yuzde === null,
+    kisiler,
+    puanlar: YAPIMLAR.filter((y) => y.id in o.puanlar).map((y) => ({ ...y, sen: o.puanlar[y.id], o: enYakin.puanlar[y.id] })),
+  };
+}
