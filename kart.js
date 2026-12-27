@@ -27,7 +27,7 @@ function yazi(c, metin, { x, y, boy, agirlik = 900, aralik = 0, sag = false }) {
   // letterSpacing eski Safari'de yok; harfleri çiftleriyle ölçüp tek tek dizmek her yerde aynı sonucu verir.
   const yerler = [0];
   for (let i = 1; i <= harfler.length; i += 1) yerler.push(c.measureText(harfler.slice(0, i).join("")).width + aralik * i);
-  const en = yerler.at(-1);
+  const en = yerler[yerler.length - 1];
   if (y !== undefined) {
     const bas = sag ? x - en : x;
     harfler.forEach((h, i) => c.fillText(h, bas + yerler[i], y));

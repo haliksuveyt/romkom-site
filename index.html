@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
   <title>Romkom: dizi, film ve oyun zevkini paylaşan insanlarla tanış</title>
   <meta name="description" content="Dizi, film ve oyun zevkini paylaşan insanlarla tanış.">
   <link rel="canonical" href="https://romkom.app/">
@@ -21,14 +21,15 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/gorsel/simge-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/gorsel/simge-180.png">
   <link rel="preload" href="/yazi/romkom-siyah.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/ana.css">
-  <link rel="stylesheet" href="/oyun.css">
-  <link rel="stylesheet" href="/bolumler.css">
-  <link rel="modulepreload" href="/oyun.js">
-  <link rel="modulepreload" href="/uyum.js">
-  <link rel="modulepreload" href="/paylas.js">
-  <link rel="modulepreload" href="/kart.js">
-  <script type="module" src="/sayfa.js"></script>
+  <link rel="stylesheet" href="/ana.css?v=34872848">
+  <link rel="stylesheet" href="/oyun.css?v=34872848">
+  <link rel="stylesheet" href="/bolumler.css?v=34872848">
+  <link rel="modulepreload" href="/oyun.js?v=34872848">
+  <link rel="modulepreload" href="/uyum.js?v=34872848">
+  <link rel="modulepreload" href="/hareket.js?v=34872848">
+  <link rel="modulepreload" href="/paylas.js?v=34872848">
+  <link rel="modulepreload" href="/kart.js?v=34872848">
+  <script type="module" src="/sayfa.js?v=34872848"></script>
 </head>
 <body>
   <main>
@@ -37,8 +38,8 @@
         <h1><span class="logo" role="img" aria-label="Romkom"></span></h1>
         <p>Yakında App Store’da</p>
       </header>
-      <div id="oyun-alani" hidden>
-        <div id="soru" aria-labelledby="yapim">
+      <div class="oyun-alani" id="oyun-alani" hidden>
+        <div class="soru" id="soru" aria-labelledby="yapim">
           <div class="soru-giris">
             <p class="oyun-tanitim">Dizi, film ve oyun zevkini paylaşan insanlarla tanış.</p>
             <p class="oyun-yonerge">Beş yapımı puanla, üç örnek profil arasından zevkine en yakın olanı gör.</p>
@@ -63,10 +64,10 @@
             <button class="gec" id="gec" type="button">İzlemedim</button>
           </div>
         </div>
-        <div id="yanit" aria-labelledby="yanit-baslik" hidden>
+        <div class="yanit" id="yanit" aria-labelledby="yanit-baslik" hidden>
           <div class="yanit-ust">
-            <h2 id="yanit-baslik" tabindex="-1">Puan karşılaştırması</h2>
-            <p class="oyun-ilerleme" id="yanit-ilerleme">0 / 5 yapım</p>
+            <h2 class="ekran-basligi yanit-baslik" id="yanit-baslik" tabindex="-1">Puan karşılaştırması</h2>
+            <p class="oyun-ilerleme yanit-ilerleme" id="yanit-ilerleme">0 / 5 yapım</p>
           </div>
           <div class="yanit-ana">
             <div class="karsilastir" id="karsilastir">
@@ -80,18 +81,18 @@
             </div>
           </div>
         </div>
-        <div id="sonuc" aria-labelledby="sonuc-baslik" hidden>
+        <div class="sonuc" id="sonuc" aria-labelledby="sonuc-baslik" hidden>
           <div class="sonuc-afis">
             <div class="uyum-birinci" id="uyum-birinci" data-kisi="can">
               <div class="uyum-metin">
                 <p class="uyum-ust">Zevkine en yakın profil</p>
-                <strong id="uyum-kisi">Can</strong>
+                <strong class="uyum-kisi" id="uyum-kisi">Can</strong>
                 <p class="uyum-oran"><span class="uyum-isaret">%</span><strong id="uyum-yuzde">73</strong></p>
                 <p class="uyum-etiket">Tahmini zevk uyumu</p>
               </div>
-              <img class="uyum-portre" id="uyum-portre" src="/gorsel/portre-can.webp" width="1254" height="1254" alt="" loading="lazy" decoding="async">
+              <img class="uyum-portre" id="uyum-portre" src="/gorsel/portre-can.webp" width="1254" height="1254" alt="" loading="lazy">
             </div>
-            <h2 id="sonuc-baslik" tabindex="-1">İkiniz de Breaking Bad’i çok beğenmişsiniz.</h2>
+            <h2 class="ekran-basligi sonuc-baslik" id="sonuc-baslik" tabindex="-1">İkiniz de Breaking Bad’i çok beğenmişsiniz.</h2>
             <p id="uyum-ortak">5 yapımın 4’ünde aynı fikirdesiniz.</p>
             <p id="uyum-kapsam" hidden>Sırada yapım kalmadı. Sonuç dört yapıma göre hesaplandı.</p>
             <details class="uyum-hesap" id="uyum-hesap">
@@ -127,7 +128,7 @@
         <p class="ekran-okuyucu" id="duyuru" aria-live="polite" aria-atomic="true"></p>
       </div>
 
-      <div id="oyun-metni">
+      <div class="soru" id="oyun-metni">
         <div class="soru-giris">
           <p class="oyun-tanitim">Dizi, film ve oyun zevkini paylaşan insanlarla tanış.</p>
           <p class="oyun-yonerge">Romkom’da yapımlara verdiğin puanlarla zevk uyumunu görebilirsin.</p>
@@ -229,14 +230,15 @@
         <div><dt>Fotoğraf eklemek zorunlu&nbsp;mu?</dt><dd>Hayır, zorunlu değil.</dd></div>
         <div><dt>Beğendiğim kişi bunu görür&nbsp;mü?</dt><dd>Yalnızca o da seni beğenirse.</dd></div>
         <div><dt>Birini engelleyebilir miyim?</dt><dd>Evet, profilinden veya sohbetten engelleyebilirsin.</dd></div>
-        <div><dt>Bilgilerim satılıyor&nbsp;mu?</dt><dd>Hayır, bilgilerin satılmaz.</dd></div>
       </dl>
     </section>
   </main>
   <footer class="rk-kapanis cerceve">
     <div class="rk-kapanis-metni">
       <h2>Yakında.</h2>
-      <a class="oyun-dugme birincil" href="#oyun">Puanlamaya dön</a>
+      <div class="rk-kapanis-islemler">
+        <a class="oyun-dugme birincil" id="basa-don" href="#oyun">Puanlamaya dön</a>
+      </div>
     </div>
     <div class="rk-kapanis-gorsel">
       <img src="/gorsel/eller.webp" width="1170" height="1011" alt="Çay bardaklarını tokuşturan iki el" loading="lazy" decoding="async">

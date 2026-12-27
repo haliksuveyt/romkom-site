@@ -70,7 +70,7 @@
 .hata .duz { margin-block-start: var(--bos-3); font-weight: var(--orta); }
 .hata img { inline-size: min(100%, 25rem); }
 
-@media (width < 48rem) {
+@media (max-width: 47.98rem) {
   .metin thead {
     position: absolute;
     inline-size: 1px;

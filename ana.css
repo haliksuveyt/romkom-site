@@ -46,9 +46,15 @@
   --icerik: 72rem;
   --kenar: clamp(var(--bos-4), 4vw, var(--bos-7));
   --dokunma: 44px;
+  /* hareket: yer ve dokunma. akis: renk ve solma. */
   --hareket: cubic-bezier(.22, 1, .36, 1);
+  --akis: cubic-bezier(.4, 0, .2, 1);
+  --sure-dokunma: 150ms;
+  --sure-kucuk: 260ms;
+  --sure-ekran: 480ms;
   color: var(--murekkep);
   background: var(--gul);
+  transition: background-color var(--sure-kucuk) var(--akis);
   font: 500 var(--yazi-metin)/1.45 var(--sans);
 }
 
@@ -69,6 +75,25 @@ button {
   cursor: pointer;
 }
 
+/* Dokunma: tarayıcının gri parlaması yerine düğme hafifçe çöker, bağlantı solar. */
+button, label, summary, a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button, label, summary, .oyun-dugme {
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    transform var(--sure-dokunma) var(--hareket),
+    background-color var(--sure-dokunma) var(--hareket),
+    color var(--sure-dokunma) var(--hareket),
+    border-color var(--sure-kucuk) var(--akis);
+}
+:is(button, label, summary, .oyun-dugme):active { transform: scale(.97); }
+button:disabled:active { transform: none; }
+a:not(.oyun-dugme) { transition: opacity var(--sure-dokunma) var(--hareket); }
+a:not(.oyun-dugme):active { opacity: .6; }
+
 :focus-visible {
   outline: 3px solid currentColor;
   outline-offset: var(--bos-1);
@@ -81,6 +106,7 @@ button {
   inline-size: clamp(6.25rem, 10vw, 8rem);
   aspect-ratio: 456 / 93;
   background: currentColor;
+  -webkit-mask: url("/gorsel/logo.webp") center / contain no-repeat;
   mask: url("/gorsel/logo.webp") center / contain no-repeat;
 }
 
@@ -119,4 +145,5 @@ button {
     animation: none !important;
     transition: none !important;
   }
+  :is(button, label, summary, .oyun-dugme):active { transform: none; }
 }

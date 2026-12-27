@@ -1,7 +1,7 @@
 // Paylaşım kartının PNG'si tarayıcıda çizilir; puanlar hiçbir yere gönderilmez.
-import { kartiCiz, KARTLAR } from "./kart.js";
+import { kartiCiz, KARTLAR } from "./kart.js?v=34872848";
 
-const hazir = new Map();
+const hazir = new Map(); // tur → { dosya, adres }
 let surum = 0; // puan değişince yarım kalan eski çizim yeni görselin yerine geçmesin
 
 /** Kartı önceden hazırlar: iOS paylaşım menüsü yalnız dokunuşun hemen ardından açılır, çizimi beklemez. */
@@ -15,15 +15,17 @@ export async function hazirla(tur, sonuc) {
   const blob = await new Promise((bitti, hata) =>
     tuval.toBlob((b) => (b ? bitti(b) : hata(new Error("Görsel oluşturulamadı"))), "image/png"));
   const dosya = new File([blob], `romkom-${tur}.png`, { type: "image/png" });
-  if (buSurum === surum) hazir.set(tur, dosya);
-  return tuval;
+  if (buSurum === surum) hazir.set(tur, { dosya, adres: URL.createObjectURL(dosya) });
 }
 
 export function temizle() {
   surum += 1;
+  for (const { adres } of hazir.values()) URL.revokeObjectURL(adres);
   hazir.clear();
 }
-export const dosya = (tur) => hazir.get(tur);
+const dosya = (tur) => hazir.get(tur)?.dosya;
+/** Önizleme img ile gösterilir: indirme ya da paylaşma çalışmayan uygulama içi tarayıcıda basılı tutularak kaydedilir. */
+export const adres = (tur) => hazir.get(tur)?.adres;
 
 export function paylasilabilir(tur) {
   const d = dosya(tur);
@@ -45,13 +47,11 @@ export async function paylas(tur) {
 export function indir(tur) {
   const d = dosya(tur);
   if (!d) return "hazir-degil";
-  const adres = URL.createObjectURL(d);
   const bag = document.createElement("a");
-  bag.href = adres;
+  bag.href = adres(tur);
   bag.download = d.name;
   document.body.append(bag);
   bag.click();
   bag.remove();
-  setTimeout(() => URL.revokeObjectURL(adres), 60_000);
   return "indirildi";
 }

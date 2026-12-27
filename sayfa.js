@@ -1,5 +1,6 @@
-import { HEDEF, KISILER, bitti, cevapla, geriAl, karsilastirma, sonuc, verilen, yapim, yeniOyun } from "./oyun.js";
-import * as paylasim from "./paylas.js";
+import { HEDEF, KISILER, bitti, cevapla, geriAl, karsilastirma, sonuc, verilen, yapim, yeniOyun } from "./oyun.js?v=34872848";
+import * as paylasim from "./paylas.js?v=34872848";
+import { gecis, hareketli, kaydir, yumusakAc } from "./hareket.js?v=34872848";
 
 const sec = (id) => document.getElementById(id);
 const alan = sec("oyun");
@@ -24,17 +25,35 @@ function ekranAc(ad) {
   alan.dataset.ekran = ad;
 }
 
+const oyunBasi = () => alan.getBoundingClientRect().top + window.scrollY;
+
 function basaDon(odak) {
-  alan.scrollIntoView({ block: "start", behavior: "instant" });
   odak.focus({ preventScroll: true });
+  kaydir(oyunBasi());
+}
+
+/** Ekranlar arası geçiş. Soru soruyu izliyorsa yalnız yapım adı değişir, düğmeler yerinde kalır. */
+function yumusak(gelen, degistir) {
+  const giden = ekranlar[alan.dataset.ekran];
+  const ayni = giden === ekranlar.soru && gelen === ekranlar.soru;
+  gecis({
+    bolum: alan,
+    giden: ayni ? sec("yapim") : giden,
+    gelen: ayni ? sec("yapim") : gelen,
+    kayanlar: ayni ? [...giden.children].filter((o) => o !== sec("yapim")) : [],
+  }, degistir);
 }
 
 const ilerleme = () => `${verilen(oyun)} / ${HEDEF} yapım`;
 
-function soruyuAc(odakla = true) {
+function soruyuAc() {
+  yumusak(ekranlar.soru, soruyuYaz);
+  basaDon(sec("yapim"));
+}
+
+function soruyuYaz() {
   const y = yapim(oyun);
   alan.dataset.renk = y.renk;
-  alan.classList.remove("esit");
   sec("yapim").textContent = y.ad;
   sec("gec").textContent = y.tur === "oyun" ? "Oynamadım" : "İzlemedim";
   sec("soru-ilerleme").textContent = ilerleme();
@@ -42,10 +61,10 @@ function soruyuAc(odakla = true) {
   for (const dugme of sec("rakamlar").children) {
     if (Number(dugme.value) === oyun.eski[y.id]) dugme.setAttribute("aria-current", "true");
     else dugme.removeAttribute("aria-current");
+    dugme.classList.remove("secili");
   }
   sec("duyuru").textContent = "";
   ekranAc("soru");
-  if (odakla) basaDon(sec("yapim"));
 }
 
 function puanVer(puan) {
@@ -59,6 +78,13 @@ function puanVer(puan) {
   gorselleriIndir();
   const onun = defne.puanlar[y.id];
   const yorum = karsilastirma(y, puan, defne);
+  sec("rakamlar").children[puan - 1].classList.add("secili"); // sönen ekranda verilen puan görünür kalır
+  yumusak(ekranlar.yanit, () => yanitiYaz(y, puan, onun, yorum));
+  basaDon(sec("sonraki"));
+  sec("duyuru").textContent = `${y.ad}. Sen ${puan}, Defne ${onun}. ${yorum}`;
+}
+
+function yanitiYaz(y, puan, onun, yorum) {
   sec("yanit-baslik").textContent = y.ad;
   sec("yanit-ilerleme").textContent = ilerleme();
   sec("senin-puanin").textContent = puan;
@@ -67,8 +93,6 @@ function puanVer(puan) {
   sec("sonraki").textContent = bitti(oyun) ? "Sonucu gör" : "Sıradaki";
   alan.classList.toggle("esit", puan === onun);
   ekranAc("yanit");
-  basaDon(sec("sonraki"));
-  sec("duyuru").textContent = `${y.ad}. Sen ${puan}, Defne ${onun}. ${yorum}`;
 }
 
 function ilerle() {
@@ -92,9 +116,14 @@ function profilleriYaz(kisiler) {
 
 function sonucuAc() {
   sonSonuc = sonuc(oyun);
+  yumusak(ekranlar.sonuc, sonucuYaz);
+  basaDon(sec("sonuc-baslik"));
+}
+
+function sonucuYaz() {
   const { bilinmiyor, kisiler, puanlar } = sonSonuc;
   const [ilk, ...digerleri] = kisiler;
-  alan.classList.remove("esit");
+  alan.dataset.uyum = bilinmiyor ? "yok" : ilk.id;
 
   sec("sonuc-baslik").textContent = bilinmiyor ? "Zevk uyumunu henüz bilmiyoruz." : ilk.baslik;
   sec("sonuc-ilerleme").textContent = ilerleme();
@@ -108,7 +137,6 @@ function sonucuAc() {
   sec("yeniden-basla").classList.toggle("ikincil", !bilinmiyor);
 
   if (!bilinmiyor) {
-    sec("uyum-birinci").dataset.kisi = ilk.id;
     sec("uyum-kisi").textContent = ilk.ad;
     sec("uyum-yuzde").textContent = ilk.yuzde;
     sec("uyum-portre").loading = "eager";
@@ -123,7 +151,6 @@ function sonucuAc() {
   profilleriYaz(bilinmiyor ? null : kisiler);
   sec("duyuru").textContent = "";
   ekranAc("sonuc");
-  basaDon(sec("sonuc-baslik"));
 }
 
 function puanlariYaz(puanlar) {
@@ -135,16 +162,30 @@ function puanlariYaz(puanlar) {
 }
 
 // Paylaşım: iki kart, sonuç açılır açılmaz çizilir.
-let tuvaller = {};
+const KART_METNI = {
+  story: "Hikâye görseli: puanların ve zevk uyumun",
+  gonderi: "Gönderi görseli: zevk uyumun ve ortak beğeniniz",
+};
+let onizlemeler = {};
 let hazirlik = Promise.resolve();
 
 function kartlariHazirla() {
   paylasim.temizle();
-  tuvaller = {};
+  onizlemeler = {};
+  sec("paylasim-onizleme").replaceChildren();
   const buSonuc = sonSonuc;
+  // Çizim ağırdır; ekran geçişi bitmeden başlarsa geçiş takılır.
+  const gecisBitince = new Promise((bitti) => setTimeout(bitti, hareketli() ? 520 : 0));
   hazirlik = Promise.all(["story", "gonderi"].map(async (tur) => {
-    const tuval = await paylasim.hazirla(tur, buSonuc);
-    if (buSonuc === sonSonuc) tuvaller[tur] = tuval;
+    await gecisBitince;
+    if (buSonuc !== sonSonuc) return;
+    await paylasim.hazirla(tur, buSonuc);
+    if (buSonuc !== sonSonuc) return;
+    const img = Object.assign(new Image(), { src: paylasim.adres(tur), alt: KART_METNI[tur] });
+    await img.decode();
+    if (buSonuc !== sonSonuc) return;
+    onizlemeler[tur] = img;
+    sec("paylasim-onizleme").append(img);
   }));
   hazirlik.catch(() => {});
 }
@@ -154,26 +195,21 @@ function bicimSec(yeni) {
   for (const dugme of sec("paylasim-bicim").querySelectorAll("button")) {
     dugme.setAttribute("aria-pressed", String(dugme.value === bicim));
   }
-  const tuval = tuvaller[bicim];
-  sec("paylasim-onizleme").dataset.bicim = bicim;
-  if (tuval) {
-    tuval.setAttribute("role", "img");
-    tuval.setAttribute("aria-label", bicim === "story" ? "Hikâye görseli: puanların ve zevk uyumun" : "Gönderi görseli: zevk uyumun ve ortak beğeniniz");
-    sec("paylasim-onizleme").replaceChildren(tuval);
-  } else {
-    sec("paylasim-onizleme").replaceChildren();
-  }
+  const onizleme = onizlemeler[bicim];
+  for (const [tur, img] of Object.entries(onizlemeler)) img.classList.toggle("acik", tur === bicim);
   const paylasir = paylasim.paylasilabilir(bicim);
   sec("paylasim-paylas").hidden = !paylasir;
-  sec("paylasim-indir").disabled = !tuval;
+  sec("paylasim-indir").disabled = !onizleme;
   sec("paylasim-indir").classList.toggle("birincil", !paylasir);
   sec("paylasim-indir").classList.toggle("ikincil", paylasir);
-  sec("paylasim-durum").textContent = tuval ? "" : "Görsel hazırlanıyor.";
+  sec("paylasim-durum").textContent = onizleme ? "" : "Görsel hazırlanıyor.";
 }
 
 async function pencereyiAc() {
   bicimSec(bicim);
   pencere.showModal();
+  pencere.getBoundingClientRect(); // açılış, kapalı hâlin ardından başlasın
+  pencere.classList.add("acik");
   try {
     await hazirlik;
     bicimSec(bicim);
@@ -182,6 +218,15 @@ async function pencereyiAc() {
     kartlariHazirla();
   }
 }
+
+function pencereyiKapat() {
+  pencere.classList.remove("acik");
+  setTimeout(() => pencere.close(), hareketli() ? 220 : 0);
+}
+
+const INDI = matchMedia("(pointer: coarse)").matches
+  ? "Görsel indirildi. Bulamazsan görsele basılı tutup kaydet."
+  : "Görsel indirildi.";
 
 sec("rakamlar").addEventListener("click", (olay) => {
   const dugme = olay.target.closest("button");
@@ -202,17 +247,28 @@ sec("paylasim-bicim").addEventListener("click", (olay) => {
   if (dugme) bicimSec(dugme.value);
 });
 sec("paylasim-paylas").addEventListener("click", async () => {
-  if (await paylasim.paylas(bicim) === "indirildi") sec("paylasim-durum").textContent = "Görsel indirildi.";
+  if (await paylasim.paylas(bicim) === "indirildi") sec("paylasim-durum").textContent = INDI;
 });
 sec("paylasim-indir").addEventListener("click", () => {
-  if (paylasim.indir(bicim) === "indirildi") sec("paylasim-durum").textContent = "Görsel indirildi.";
+  if (paylasim.indir(bicim) === "indirildi") sec("paylasim-durum").textContent = INDI;
 });
-sec("paylasim-kapat").addEventListener("click", () => pencere.close());
+sec("paylasim-kapat").addEventListener("click", pencereyiKapat);
+pencere.addEventListener("cancel", (olay) => {
+  olay.preventDefault();
+  pencereyiKapat();
+});
+pencere.addEventListener("close", () => pencere.classList.remove("acik"));
 pencere.addEventListener("click", (olay) => {
-  if (olay.target === pencere) pencere.close();
+  if (olay.target === pencere) pencereyiKapat();
 });
+yumusakAc(sec("uyum-hesap"));
+sec("basa-don").addEventListener("click", (olay) => {
+  if (olay.ctrlKey || olay.metaKey || olay.shiftKey) return;
+  olay.preventDefault();
+  kaydir(oyunBasi(), () => ekranlar[alan.dataset.ekran].querySelector("[tabindex]").focus({ preventScroll: true }));
+});
+document.addEventListener("touchstart", () => {}, { passive: true }); // iOS Safari :active'i ancak böyle uygular
 
 sec("oyun-alani").hidden = false;
 sec("oyun-metni").hidden = true;
-soruyuAc(false);
-alan.dataset.hareket = "";
+soruyuYaz();
