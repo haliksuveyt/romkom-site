@@ -1,0 +1,188 @@
+.alt-sayfa {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-block-size: 100svh;
+  background: var(--zemin);
+}
+
+.alt-cerceve {
+  inline-size: min(100%, 82rem);
+  margin-inline: auto;
+  padding-inline: var(--kenar);
+}
+
+.alt-sayfa a {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  text-underline-offset: .25em;
+}
+
+.alt-sayfa .ust {
+  padding-block: clamp(8px, 1.5vw, 24px);
+}
+
+.alt-bilgi {
+  padding-block: 1rem;
+}
+
+.alt-bilgi nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1rem, 3vw, 3rem);
+}
+
+.alt-bilgi a {
+  text-decoration: none;
+}
+
+.alt-bilgi a:hover,
+.alt-bilgi a:focus-visible {
+  text-decoration: underline;
+}
+
+.metin {
+  --tablo-tonu: #b4cdd9;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(100%, 68ch) minmax(0, 1fr);
+  align-content: start;
+  padding-block: clamp(2rem, 6vw, 6rem) clamp(4rem, 8vw, 8rem);
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.metin > * {
+  grid-column: 2;
+  min-inline-size: 0;
+}
+
+.metin > table {
+  grid-column: 1 / -1;
+}
+
+.alt-sayfa h1 {
+  max-inline-size: none;
+  margin: 0;
+  font: 900 clamp(2.8rem, 8vw, 8rem)/.92 var(--serif);
+  letter-spacing: -.045em;
+}
+
+.metin h1 {
+  margin-block-end: clamp(2rem, 5vw, 4.5rem);
+  text-wrap: balance;
+}
+
+.metin > :is(p, ul, table) {
+  margin-block: 0 1.15em;
+}
+
+.metin ul {
+  padding-inline-start: 1.25em;
+}
+
+.metin li + li {
+  margin-block-start: .4em;
+}
+
+.metin h2 {
+  font: 900 clamp(1.9rem, 4vw, 3rem)/1.05 var(--serif);
+  letter-spacing: -.035em;
+  margin-block: 1.2em .32em;
+}
+
+.metin h3 {
+  font: 900 clamp(1.3rem, 2.6vw, 1.8rem)/1.15 var(--serif);
+  letter-spacing: -.025em;
+  margin-block: 1em .3em;
+}
+
+.metin a {
+  display: inline;
+}
+
+.metin .bos {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.metin table {
+  inline-size: 100%;
+  margin-block: 1.1em 2em;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.metin :is(th, td) {
+  padding: .65em .9em;
+  text-align: start;
+  vertical-align: top;
+}
+
+.metin tbody tr:nth-child(odd) {
+  background: var(--tablo-tonu);
+}
+
+.hata {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  padding-block: clamp(1.25rem, 4vw, 4rem);
+}
+
+.hata h1 {
+  font-size: clamp(2.8rem, 7.6vw, 7.375rem);
+  overflow-wrap: anywhere;
+}
+
+.hata .duz {
+  margin-block-start: 1.15rem;
+  padding-inline: 0;
+  font-weight: 600;
+}
+
+.hata img {
+  inline-size: 100%;
+}
+
+@media (max-width: 760px) {
+  .metin thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .metin :is(table, tbody, tr, td) {
+    display: block;
+  }
+
+  .metin tbody tr {
+    padding: .25em .75em;
+    margin-block-end: .65em;
+  }
+
+  .metin td {
+    padding: .5em 0;
+  }
+
+  .metin td::before {
+    display: block;
+    content: attr(data-ad);
+    font-weight: 700;
+  }
+
+  .hata {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+  }
+
+  .hata img {
+    max-block-size: 26rem;
+    object-fit: cover;
+  }
+}
