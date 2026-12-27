@@ -41,12 +41,12 @@
         <div id="soru" aria-labelledby="yapim">
           <div class="soru-giris">
             <p class="oyun-tanitim">Dizi, film ve oyun zevkini paylaşan insanlarla tanış.</p>
-            <p class="oyun-yonerge">Beş yapımı puanla, zevk uyumunu gör.</p>
+            <p class="oyun-yonerge">Beş yapımı puanla, üç örnek profil arasından zevkine en yakın olanı gör.</p>
           </div>
           <h2 class="yapim" id="yapim" tabindex="-1">Breaking Bad</h2>
           <div class="soru-kumanda">
             <p class="soru-satiri" id="puan-sorusu">Kaç verirsin?</p>
-            <p class="oyun-ilerleme" id="soru-ilerleme">0 / 5 puan</p>
+            <p class="oyun-ilerleme" id="soru-ilerleme">0 / 5 yapım</p>
             <div class="rakamlar" id="rakamlar" role="group" aria-labelledby="yapim puan-sorusu">
               <button type="button" value="1">1</button>
               <button type="button" value="2">2</button>
@@ -59,39 +59,49 @@
               <button type="button" value="9">9</button>
               <button type="button" value="10">10</button>
             </div>
+            <button class="onceki" id="onceki" type="button" hidden>Önceki yapım</button>
             <button class="gec" id="gec" type="button">İzlemedim</button>
           </div>
         </div>
         <div id="yanit" aria-labelledby="yanit-baslik" hidden>
           <div class="yanit-ust">
             <h2 id="yanit-baslik" tabindex="-1">Puan karşılaştırması</h2>
-            <p class="oyun-ilerleme" id="yanit-ilerleme">0 / 5 puan</p>
+            <p class="oyun-ilerleme" id="yanit-ilerleme">0 / 5 yapım</p>
           </div>
           <div class="yanit-ana">
             <div class="karsilastir" id="karsilastir">
               <div><span id="senin-puanin"></span><b>Sen</b></div>
-              <div><span id="defnenin-puani"></span><b id="yanit-kisi">Defne</b></div>
+              <div><span id="defnenin-puani"></span><b>Defne · Örnek profil</b></div>
             </div>
             <p class="yorum" id="yorum"></p>
-            <button class="oyun-dugme birincil sonraki" id="sonraki" type="button">Sıradaki</button>
+            <div class="yanit-islemler">
+              <button class="oyun-dugme birincil sonraki" id="sonraki" type="button">Sıradaki</button>
+              <button class="oyun-dugme ikincil" id="puani-degistir" type="button">Puanı değiştir</button>
+            </div>
           </div>
         </div>
         <div id="sonuc" aria-labelledby="sonuc-baslik" hidden>
           <div class="sonuc-afis">
             <div class="uyum-birinci" id="uyum-birinci" data-kisi="can">
               <div class="uyum-metin">
+                <p class="uyum-ust">Zevkine en yakın profil</p>
                 <strong id="uyum-kisi">Can</strong>
                 <p class="uyum-oran"><span class="uyum-isaret">%</span><strong id="uyum-yuzde">73</strong></p>
-                <p class="uyum-etiket">Zevk uyumu</p>
+                <p class="uyum-etiket">Tahmini zevk uyumu</p>
               </div>
-              <img class="uyum-portre" id="uyum-portre" src="/gorsel/afis-can.webp" width="900" height="900" alt="" loading="lazy" decoding="async">
+              <img class="uyum-portre" id="uyum-portre" src="/gorsel/portre-can.webp" width="1254" height="1254" alt="" loading="lazy" decoding="async">
             </div>
             <h2 id="sonuc-baslik" tabindex="-1">İkiniz de Breaking Bad’i çok beğenmişsiniz.</h2>
             <p id="uyum-ortak">5 yapımın 4’ünde aynı fikirdesiniz.</p>
+            <p id="uyum-kapsam" hidden>Sırada yapım kalmadı. Sonuç dört yapıma göre hesaplandı.</p>
+            <details class="uyum-hesap" id="uyum-hesap">
+              <summary>Nasıl hesaplanıyor?</summary>
+              <p>Oran, puanlarınızın kendi ortalamanıza göre ne kadar benzediğini ölçer. Ortak yapım azken tahmin %50’ye doğru çekilir, bu yüzden aynı puanlar bile %100 vermez.</p>
+            </details>
             <div class="uyum-eksik" id="uyum-eksik" hidden>
               <div>
-                <p class="oyun-ilerleme" id="sonuc-ilerleme">0 / 5 puan</p>
-                <p>Zevk uyumunu görmek için en az dört yapımı puanla.</p>
+                <p class="oyun-ilerleme" id="sonuc-ilerleme">0 / 5 yapım</p>
+                <p>Sırada yapım kalmadı. Zevk uyumu için en az dört yapımı puanlaman gerekir.</p>
               </div>
               <img class="uyum-portre" src="/gorsel/afis-marti.webp" width="1440" height="1086" alt="" loading="lazy" decoding="async">
             </div>
@@ -100,15 +110,18 @@
               <button class="oyun-dugme ikincil" id="yeniden-basla" type="button">Yeniden başla</button>
             </div>
             <p class="uyum-diger" id="uyum-diger">
-              <span class="ekran-okuyucu">Diğer zevk uyumları:</span>
+              <span class="uyum-diger-etiket">Diğer örnek profiller</span>
               <span><span id="uyum-ikinci-kisi">Defne</span> <strong id="uyum-ikinci-yuzde">%39</strong></span>
               <span><span id="uyum-ucuncu-kisi">Nisan</span> <strong id="uyum-ucuncu-yuzde">%27</strong></span>
             </p>
           </div>
           <div class="sonuc-alt">
-            <p class="sonuc-puan-etiketi" id="sonuc-puan-etiketi" hidden>Puanların</p>
+            <div class="sonuc-puan-ust">
+              <p class="sonuc-puan-etiketi" id="sonuc-puan-etiketi" hidden>Puanların</p>
+              <button class="oyun-dugme ikincil" id="sonuc-geri" type="button">Önceki yapıma dön</button>
+            </div>
             <ul class="sonuc-puanlar" id="sonuc-puanlar" aria-labelledby="sonuc-puan-etiketi" hidden></ul>
-            <p class="oyun-notu" id="oyun-notu">Profiller temsilidir. Puanların kaydedilmez.</p>
+            <p class="oyun-notu" id="oyun-notu">Defne, Can ve Nisan örnek profillerdir. Puanların kaydedilmez.</p>
           </div>
         </div>
         <p class="ekran-okuyucu" id="duyuru" aria-live="polite" aria-atomic="true"></p>
@@ -143,13 +156,10 @@
     </section>
 
     <section class="rk-profiller cerceve" aria-labelledby="rk-profiller-baslik">
-      <h2 class="ekran-okuyucu" id="rk-profiller-baslik">Profiller ve puanları</h2>
+      <h2 class="ekran-okuyucu" id="rk-profiller-baslik">Örnek profiller ve puanları</h2>
       <div class="rk-portreler">
         <article class="rk-portre rk-portre-defne">
-          <picture>
-            <source media="(min-width: 48rem)" srcset="/gorsel/bolum-defne-genis.webp" width="1170" height="1098">
-            <img src="/gorsel/bolum-profil-defne.webp" width="1040" height="976" alt="Defne’nin vapur iskelesinde çizilmiş portresi" loading="lazy" decoding="async">
-          </picture>
+          <img src="/gorsel/portre-defne.webp" width="1254" height="1254" alt="Defne’nin çizilmiş portresi; arkasında Galata Kulesi ve vapur" loading="lazy" decoding="async">
           <div class="rk-portre-metni">
             <h3>Defne</h3>
             <p>Dark’a 10 verdi.</p>
@@ -157,7 +167,7 @@
           </div>
         </article>
         <article class="rk-portre rk-portre-can">
-          <img src="/gorsel/bolum-profil-can.webp" width="900" height="900" alt="Can’ın çizilmiş portresi" loading="lazy" decoding="async">
+          <img src="/gorsel/portre-can.webp" width="1254" height="1254" alt="Can’ın çizilmiş portresi; arkasında Boğaz Köprüsü" loading="lazy" decoding="async">
           <div class="rk-portre-metni">
             <h3>Can</h3>
             <p>Interstellar’a 10 verdi.</p>
@@ -165,10 +175,7 @@
           </div>
         </article>
         <article class="rk-portre rk-portre-nisan">
-          <picture>
-            <source media="(min-width: 48rem)" srcset="/gorsel/bolum-nisan-portre.webp" width="823" height="1098">
-            <img src="/gorsel/bolum-profil-nisan.webp" width="880" height="826" alt="Nisan’ın deniz kıyısındaki çizilmiş portresi" loading="lazy" decoding="async">
-          </picture>
+          <img src="/gorsel/portre-nisan.webp" width="1254" height="1254" alt="Nisan’ın çizilmiş portresi; arkasında Kız Kulesi ve martı" loading="lazy" decoding="async">
           <div class="rk-portre-metni">
             <h3>Nisan</h3>
             <p>It Takes Two’ya 10 verdi.</p>
@@ -180,15 +187,35 @@
 
     <section class="rk-besli cerceve" aria-labelledby="besli-baslik">
       <div class="rk-besli-giris">
-        <h2 class="rk-son-baslik" id="besli-baslik">Can’ın Top 5 listesi</h2>
-        <p>Kendi Top 5 listeni oluşturabilirsin.</p>
+        <h2 class="rk-son-baslik" id="besli-baslik">Defne’nin Top 5 listeleri</h2>
+        <p>Dizi, film ve oyun için ayrı listeler oluşturabilirsin.</p>
+        <fieldset class="rk-besli-tur">
+          <legend class="ekran-okuyucu">Liste türü</legend>
+          <input class="ekran-okuyucu" type="radio" name="besli" id="besli-dizi" checked><label for="besli-dizi">Dizi</label>
+          <input class="ekran-okuyucu" type="radio" name="besli" id="besli-film"><label for="besli-film">Film</label>
+          <input class="ekran-okuyucu" type="radio" name="besli" id="besli-oyun"><label for="besli-oyun">Oyun</label>
+        </fieldset>
       </div>
-      <ol id="besli">
-        <li>Interstellar</li>
-        <li>Minecraft</li>
-        <li>Breaking Bad</li>
-        <li>Game of Thrones</li>
+      <ol data-tur="dizi" aria-label="Dizi">
         <li>Dark</li>
+        <li>Breaking Bad</li>
+        <li>Fleabag</li>
+        <li>Gibi</li>
+        <li>Normal People</li>
+      </ol>
+      <ol data-tur="film" aria-label="Film">
+        <li>Past Lives</li>
+        <li>Before Sunrise</li>
+        <li>Aftersun</li>
+        <li>Kış Uykusu</li>
+        <li>La La Land</li>
+      </ol>
+      <ol data-tur="oyun" aria-label="Oyun">
+        <li>It Takes Two</li>
+        <li>Stardew Valley</li>
+        <li>Life is Strange</li>
+        <li>Coffee Talk</li>
+        <li>Journey</li>
       </ol>
     </section>
 
@@ -197,6 +224,8 @@
       <dl>
         <div><dt>Romkom ne zaman çıkacak?</dt><dd>Yakında App Store’da yayınlanacak.</dd></div>
         <div><dt>Android sürümü olacak&nbsp;mı?</dt><dd>Hayır, sadece iOS.</dd></div>
+        <div><dt>İlk olarak hangi şehirde kullanılacak?</dt><dd>İstanbul’da.</dd></div>
+        <div><dt>Kimler kullanabilir?</dt><dd>Romkom 18 yaş ve üzeri kullanıcılar içindir.</dd></div>
         <div><dt>Fotoğraf eklemek zorunlu&nbsp;mu?</dt><dd>Hayır, zorunlu değil.</dd></div>
         <div><dt>Beğendiğim kişi bunu görür&nbsp;mü?</dt><dd>Yalnızca o da seni beğenirse.</dd></div>
         <div><dt>Birini engelleyebilir miyim?</dt><dd>Evet, profilinden veya sohbetten engelleyebilirsin.</dd></div>
@@ -205,7 +234,10 @@
     </section>
   </main>
   <footer class="rk-kapanis cerceve">
-    <h2>Yakında.</h2>
+    <div class="rk-kapanis-metni">
+      <h2>Yakında.</h2>
+      <a class="oyun-dugme birincil" href="#oyun">Puanlamaya dön</a>
+    </div>
     <div class="rk-kapanis-gorsel">
       <img src="/gorsel/eller.webp" width="1170" height="1011" alt="Çay bardaklarını tokuşturan iki el" loading="lazy" decoding="async">
     </div>

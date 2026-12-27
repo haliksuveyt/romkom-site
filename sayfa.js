@@ -1,4 +1,4 @@
-import { HEDEF, KISILER, bitti, cevapla, karsilastirma, sonuc, verilen, yapim, yeniOyun } from "./oyun.js";
+import { HEDEF, KISILER, bitti, cevapla, geriAl, karsilastirma, sonuc, verilen, yapim, yeniOyun } from "./oyun.js";
 import * as paylasim from "./paylas.js";
 
 const sec = (id) => document.getElementById(id);
@@ -6,7 +6,7 @@ const alan = sec("oyun");
 const ekranlar = { soru: sec("soru"), yanit: sec("yanit"), sonuc: sec("sonuc") };
 const defne = KISILER.find((k) => k.id === "defne");
 const pencere = sec("paylasim");
-const PORTRE = { can: "/gorsel/afis-can.webp", defne: "/gorsel/afis-defne.webp", nisan: "/gorsel/afis-nisan-sonuc.webp" };
+const PORTRE = { can: "/gorsel/portre-can.webp", defne: "/gorsel/portre-defne.webp", nisan: "/gorsel/portre-nisan.webp" };
 
 // Sonuç ekranının ve kartların görselleri ilk puandan sonra iner; sonuç açılınca boş yer kalmaz.
 let onYuklenen = null;
@@ -29,7 +29,7 @@ function basaDon(odak) {
   odak.focus({ preventScroll: true });
 }
 
-const ilerleme = () => `${verilen(oyun)} / ${HEDEF} puan`;
+const ilerleme = () => `${verilen(oyun)} / ${HEDEF} yapım`;
 
 function soruyuAc(odakla = true) {
   const y = yapim(oyun);
@@ -38,6 +38,11 @@ function soruyuAc(odakla = true) {
   sec("yapim").textContent = y.ad;
   sec("gec").textContent = y.tur === "oyun" ? "Oynamadım" : "İzlemedim";
   sec("soru-ilerleme").textContent = ilerleme();
+  sec("onceki").hidden = oyun.sira === 0;
+  for (const dugme of sec("rakamlar").children) {
+    if (Number(dugme.value) === oyun.eski[y.id]) dugme.setAttribute("aria-current", "true");
+    else dugme.removeAttribute("aria-current");
+  }
   sec("duyuru").textContent = "";
   ekranAc("soru");
   if (odakla) basaDon(sec("yapim"));
@@ -71,6 +76,20 @@ function ilerle() {
   else soruyuAc();
 }
 
+/** Sonuçtan, karşılaştırmadan ya da sorudan bir önceki yapıma döner. */
+function geriDon() {
+  oyun = geriAl(oyun);
+  sonSonuc = null;
+  profilleriYaz(null);
+  soruyuAc();
+}
+
+function profilleriYaz(kisiler) {
+  for (const oge of document.querySelectorAll(".rk-portre-uyum")) {
+    oge.textContent = kisiler ? `%${kisiler.find((k) => k.id === oge.dataset.kisi).yuzde} zevk uyumu` : "";
+  }
+}
+
 function sonucuAc() {
   sonSonuc = sonuc(oyun);
   const { bilinmiyor, kisiler, puanlar } = sonSonuc;
@@ -82,7 +101,9 @@ function sonucuAc() {
   sec("uyum-ortak").textContent = ilk.satir;
   sec("uyum-ortak").hidden = bilinmiyor || !ilk.satir;
   sec("uyum-eksik").hidden = !bilinmiyor;
-  for (const id of ["uyum-birinci", "uyum-diger", "sonuc-paylas", "sonuc-puan-etiketi", "sonuc-puanlar"]) sec(id).hidden = bilinmiyor;
+  sec("uyum-kapsam").hidden = bilinmiyor || verilen(oyun) >= HEDEF;
+  sec("uyum-hesap").open = false;
+  for (const id of ["uyum-birinci", "uyum-hesap", "uyum-diger", "sonuc-paylas", "sonuc-puan-etiketi", "sonuc-puanlar"]) sec(id).hidden = bilinmiyor;
   sec("yeniden-basla").classList.toggle("birincil", bilinmiyor);
   sec("yeniden-basla").classList.toggle("ikincil", !bilinmiyor);
 
@@ -99,9 +120,7 @@ function sonucuAc() {
     puanlariYaz(puanlar);
     kartlariHazirla();
   }
-  for (const oge of document.querySelectorAll(".rk-portre-uyum")) {
-    oge.textContent = bilinmiyor ? "" : `%${kisiler.find((k) => k.id === oge.dataset.kisi).yuzde} zevk uyumu`;
-  }
+  profilleriYaz(bilinmiyor ? null : kisiler);
   sec("duyuru").textContent = "";
   ekranAc("sonuc");
   basaDon(sec("sonuc-baslik"));
@@ -170,9 +189,11 @@ sec("rakamlar").addEventListener("click", (olay) => {
 });
 sec("gec").addEventListener("click", () => puanVer(null));
 sec("sonraki").addEventListener("click", ilerle);
+for (const id of ["onceki", "puani-degistir", "sonuc-geri"]) sec(id).addEventListener("click", geriDon);
 sec("yeniden-basla").addEventListener("click", () => {
   oyun = yeniOyun();
   sonSonuc = null;
+  profilleriYaz(null);
   soruyuAc();
 });
 sec("sonuc-paylas").addEventListener("click", pencereyiAc);

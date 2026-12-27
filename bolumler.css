@@ -52,10 +52,10 @@
   inline-size: 100%;
   block-size: 20rem;
   object-fit: cover;
-  object-position: center 34%;
+  object-position: 60% 14%;
 }
-.rk-portre-defne img { object-position: right 33%; }
-.rk-portre-nisan img { object-position: right 38%; }
+.rk-portre-can img { object-position: 65% 12%; }
+.rk-portre-nisan img { object-position: 60% 30%; }
 .rk-portre-metni {
   display: grid;
   grid-template-rows: auto auto minmax(calc(var(--yazi-kucuk) * 1.45), auto);
@@ -80,6 +80,27 @@
 }
 .rk-besli .rk-son-baslik { text-wrap: initial; }
 .rk-besli-giris p { margin-block-start: var(--bos-2); }
+.rk-besli-tur {
+  display: flex;
+  gap: var(--bos-5);
+  margin: var(--bos-4) 0 0;
+  padding: 0;
+  border: 0;
+}
+.rk-besli-tur label {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--dokunma);
+  min-inline-size: var(--dokunma);
+  border-block-end: 3px solid transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rk-besli-tur :checked + label { border-block-end-color: currentColor; }
+.rk-besli-tur :focus-visible + label { outline: 3px solid currentColor; outline-offset: var(--bos-1); }
+.rk-besli:has(#besli-dizi:checked) ol:not([data-tur="dizi"]),
+.rk-besli:has(#besli-film:checked) ol:not([data-tur="film"]),
+.rk-besli:has(#besli-oyun:checked) ol:not([data-tur="oyun"]) { display: none; }
 .rk-besli ol {
   padding-inline-start: var(--bos-6);
   font: var(--siyah) var(--yazi-liste)/1.1 var(--serif);
@@ -122,10 +143,9 @@
   column-gap: var(--bos-5);
   background: var(--mercan);
 }
+.rk-kapanis-metni { grid-area: baslik; align-self: center; padding-block: var(--bos-4); }
 .rk-kapanis h2 {
-  grid-area: baslik;
-  align-self: center;
-  padding-block: var(--bos-4);
+  margin-block-end: var(--bos-4);
   font: var(--siyah) var(--yazi-afis)/1 var(--serif);
   letter-spacing: -.055em;
   overflow-wrap: anywhere;
@@ -140,6 +160,15 @@
 .rk-kapanis nav {
   grid-area: baglantilar;
   padding-block-end: var(--bos-3);
+}
+
+/* Can'ın sütunu dar: görsel biraz büyütülüp alttan kesilir, yüzü Defne ve Nisan'ınkiyle aynı boyda kalır. */
+@media (width >= 72rem) {
+  .rk-portre-can img {
+    block-size: 24rem;
+    margin-block-end: calc(-1 * var(--bos-8));
+    clip-path: inset(0 0 var(--bos-8));
+  }
 }
 
 @media (width < 48rem) {
@@ -165,8 +194,7 @@
     align-items: center;
   }
   .rk-portre img { block-size: auto; aspect-ratio: 7 / 5; }
-  .rk-portre-defne img { aspect-ratio: 4 / 3; object-position: right 36%; }
-  .rk-portre-nisan img { object-position: 72% 29%; }
+  .rk-portre-defne img { align-self: stretch; aspect-ratio: 4 / 3; }
   .rk-portre-metni { padding: var(--bos-2) var(--bos-3); }
 
   .rk-besli, .rk-sss { grid-template-columns: minmax(0, 1fr); gap: var(--bos-4); }

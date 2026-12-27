@@ -25,7 +25,8 @@ export const KISILER = [
   { id: "nisan", ad: "Nisan", adDen: "Nisan’dan", puanlar: puanla(5, 8, 7, 4, 10, 3, 9, 9, 6) },
 ];
 
-export const yeniOyun = () => ({ sira: 0, puanlar: {} });
+// eski: geri dönülen yapımların önceki puanı; yalnız düğmede işaretlenir, hesaba girmez.
+export const yeniOyun = () => ({ sira: 0, puanlar: {}, eski: {} });
 export const verilen = (o) => Object.keys(o.puanlar).length;
 export const bitti = (o) => verilen(o) >= HEDEF || o.sira >= YAPIMLAR.length;
 export const yapim = (o) => YAPIMLAR[o.sira];
@@ -34,7 +35,16 @@ export const yapim = (o) => YAPIMLAR[o.sira];
 export function cevapla(o, puan) {
   if (bitti(o)) return o;
   if (puan !== null && !(Number.isInteger(puan) && puan >= 1 && puan <= 10)) throw new RangeError(`geçersiz puan: ${puan}`);
-  return { sira: o.sira + 1, puanlar: puan === null ? o.puanlar : { ...o.puanlar, [yapim(o).id]: puan } };
+  const { [yapim(o).id]: _, ...eski } = o.eski;
+  return { sira: o.sira + 1, puanlar: puan === null ? o.puanlar : { ...o.puanlar, [yapim(o).id]: puan }, eski };
+}
+
+/** Bir önceki yapıma döner. Puanı sayılmaz, yeniden verilince bir kez sayılır. */
+export function geriAl(o) {
+  if (o.sira === 0) return o;
+  const { id } = YAPIMLAR[o.sira - 1];
+  const { [id]: puan, ...puanlar } = o.puanlar;
+  return { sira: o.sira - 1, puanlar, eski: puan === undefined ? o.eski : { ...o.eski, [id]: puan } };
 }
 
 /** Tek yapımda iki puanın karşılaştırması. */
@@ -64,17 +74,27 @@ function bulgu(ortak) {
     : ["Zevkleriniz birbirinden farklı.", "Zevklerimiz birbirinden farklı."];
 }
 
+/** Ortak fikir satırı: ekrandaki ve karttaki söylenişi. Bütün puanlar birebir aynıysa bunu söyler. */
+function ortakSatir(u) {
+  if (u.yuzde === null) return ["", ""];
+  if (u.ortak.every((o) => o.fark === 0)) {
+    const hepsi = `${u.toplam} yapımın ${{ 4: "4’üne", 5: "5’ine" }[u.toplam]} de aynı puanı`;
+    return [`${hepsi} verdiniz.`, `${hepsi} verdik.`];
+  }
+  // Uygulamadaki kural: düşük yüzde "çoğunda aynı fikirdesiniz" ile çelişmesin (MatchLine.make). Sitede azınlık da yazılmaz.
+  const celisir = u.yuzde <= 55 && u.ayni * 10 >= u.toplam * 7;
+  if (celisir || u.ayni * 2 < u.toplam) return ["", ""];
+  const cogu = `${u.toplam} yapımın ${arasinda(u.ayni)} aynı`;
+  return [`${cogu} fikirdesiniz.`, `${cogu} fikirdeyiz.`];
+}
+
 /** Kişiler en uyumlu önce. Yüzde için yeterli puan yoksa yuzde null, sıra KISILER sırasıdır. */
 export function sonuc(o) {
   const kisiler = KISILER.map((k) => {
     const u = uyum(o.puanlar, k.puanlar);
-    // Uygulamadaki kural: düşük yüzde "çoğunda aynı fikirdesiniz" ile çelişmesin (MatchLine.make). Sitede azınlık da yazılmaz.
-    const celisir = u.yuzde !== null && u.yuzde <= 55 && u.ayni * 10 >= u.toplam * 7;
+    const [satir, kartSatiri] = ortakSatir(u);
     const [baslik, kartBasligi] = bulgu(u.ortak);
-    return {
-      id: k.id, ad: k.ad, yuzde: u.yuzde, toplam: u.toplam, ayni: u.ayni, baslik, kartBasligi,
-      satir: u.yuzde === null || celisir || u.ayni * 2 < u.toplam ? "" : `${u.toplam} yapımın ${arasinda(u.ayni)} aynı fikirdesiniz.`,
-    };
+    return { id: k.id, ad: k.ad, yuzde: u.yuzde, toplam: u.toplam, ayni: u.ayni, baslik, kartBasligi, satir, kartSatiri };
   }).sort((x, y) => (y.yuzde ?? 0) - (x.yuzde ?? 0));
   const enYakin = KISILER.find((k) => k.id === kisiler[0].id);
   return {

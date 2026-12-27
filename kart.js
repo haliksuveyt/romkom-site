@@ -4,9 +4,9 @@ export const KARTLAR = { story: { en: 1080, boy: 1920 }, gonderi: { en: 1080, bo
 const MUREKKEP = "#231531";
 const KENAR = 56;
 const KISI = {
-  can: { zemin: "#afcec2", gorsel: "/gorsel/afis-can.webp", odak: [.5, .5] },
-  defne: { zemin: "#e7bfaf", gorsel: "/gorsel/afis-defne.webp", odak: [.69, .42] },
-  nisan: { zemin: "#bfd5de", gorsel: "/gorsel/afis-nisan-sonuc.webp", odak: [1, .32] },
+  can: { zemin: "#afcec2", gorsel: "/gorsel/portre-can.webp", odak: [.72, 0] },
+  defne: { zemin: "#e7bfaf", gorsel: "/gorsel/portre-defne.webp", odak: [.5, 0] },
+  nisan: { zemin: "#bfd5de", gorsel: "/gorsel/portre-nisan.webp", odak: [.84, 0] },
 };
 
 const gorseller = new Map();
@@ -52,12 +52,11 @@ function kaplat(c, img, x, y, en, boy, [ox, oy] = [.5, .5]) {
   c.drawImage(img, (img.naturalWidth - sw) * ox, (img.naturalHeight - sh) * oy, sw, sh, x, y, en, boy);
 }
 
-function yuzde(c, deger, y, boy, aralik, sag = false) {
+function yuzde(c, deger, { x, y, boy, aralik }) {
   const isaret = boy * .36;
   const sayi = String(deger);
   const isaretBicimi = { boy: isaret, aralik: isaret * -.04 };
   const en = yazi(c, "%", isaretBicimi);
-  const x = sag ? 1080 - KENAR - en - 4 - yazi(c, sayi, { boy, aralik }) : KENAR;
   yazi(c, "%", { ...isaretBicimi, x, y });
   yazi(c, sayi, { x: x + en + 4, y, boy, aralik });
 }
@@ -69,21 +68,22 @@ function imza(c, y) {
 
 async function story(c, s) {
   const [kisi] = s.kisiler;
-  const [kuslar, kiyi] = await Promise.all([gorsel("/gorsel/afis-kuslar.webp"), gorsel("/gorsel/afis-kiyi.webp")]);
+  const [kuslar, kiyi, portre] = await Promise.all([gorsel("/gorsel/afis-kuslar.webp"), gorsel("/gorsel/afis-kiyi.webp"), gorsel(KISI[kisi.id].gorsel)]);
   c.drawImage(kuslar, -60, -64, 1200, 415.38);
-  c.drawImage(kiyi, -36, 1570, 1152, 493.29);
+  c.drawImage(kiyi, -36, 1590, 1152, 493.29);
   c.fillStyle = MUREKKEP;
   yazi(c, "Puanlarım", { x: KENAR, y: 294, boy: 56, aralik: -1.8 });
   const puanlar = s.puanlar.slice(0, 5);
-  const satirAdimi = 664 / Math.max(1, puanlar.length - 1);
+  const satirAdimi = 640 / Math.max(1, puanlar.length - 1);
   puanlar.forEach((yapim, i) => {
-    const y = 455 + satirAdimi * i;
+    const y = 445 + satirAdimi * i;
     sigdir(c, yapim.ad, { x: KENAR, y, boy: 120, agirlik: 900, aralik: -4.2 }, 762, 34);
     yazi(c, String(yapim.sen), { x: 1080 - KENAR, y, boy: 168, aralik: -6.7, sag: true });
   });
-  sigdir(c, `${kisi.ad} ile zevk uyumum`, { x: KENAR, y: 1359, boy: 60, agirlik: 600, aralik: -1.8 }, 600, 34);
-  yuzde(c, kisi.yuzde, 1359, 180, -7.8, true);
-  imza(c, 1519);
+  c.drawImage(portre, KENAR, 1140, 320, 320);
+  sigdir(c, `${kisi.ad} ile zevk uyumum`, { x: 408, y: 1236, boy: 60, agirlik: 600, aralik: -1.8 }, 616, 34);
+  yuzde(c, kisi.yuzde, { x: 408, y: 1440, boy: 200, aralik: -8.7 });
+  imza(c, 1548);
 }
 
 /** Tek satıra sığmıyorsa enleri birbirine en yakın iki satıra böler. */
@@ -100,13 +100,11 @@ function bolunmus(c, metin, bicim, enCok) {
 async function gonderi(c, s) {
   const [kisi] = s.kisiler;
   const [logo, portre] = await Promise.all([gorsel("/gorsel/kart-logo.webp"), gorsel(KISI[kisi.id].gorsel)]);
-  if (kisi.id === "can") kaplat(c, portre, 495, 230, 585, 585);
-  else kaplat(c, portre, 500, 0, 580, 815, KISI[kisi.id].odak);
+  kaplat(c, portre, 500, 0, 580, 815, KISI[kisi.id].odak);
   c.drawImage(logo, KENAR, 56, 180, 36.71);
   c.fillStyle = MUREKKEP;
   sigdir(c, `${kisi.ad} ile zevk uyumum`, { x: KENAR, y: 302, boy: 43, agirlik: 600, aralik: -1.2 }, 430, 34);
-  if (kisi.yuzde > 99) yuzde(c, kisi.yuzde, 598, 215, -15);
-  else yuzde(c, kisi.yuzde, 598, 300, -20);
+  yuzde(c, kisi.yuzde, { x: KENAR, y: 598, boy: 300, aralik: -20 });
   let boy = 84;
   let satirlar;
   do {
@@ -114,7 +112,7 @@ async function gonderi(c, s) {
     if (!satirlar) boy -= 1;
   } while (!satirlar && boy >= 52);
   (satirlar ?? [kisi.kartBasligi]).forEach((m, i) => sigdir(c, m, { x: KENAR, y: 926 + 86 * i, boy, agirlik: 900, aralik: boy * -.045 }, 968, 52));
-  if (kisi.satir) yazi(c, kisi.satir.replace("fikirdesiniz", "fikirdeyiz"), { x: KENAR, y: 1118, boy: 40, agirlik: 600 });
+  if (kisi.kartSatiri) yazi(c, kisi.kartSatiri, { x: KENAR, y: 1118, boy: 40, agirlik: 600 });
   imza(c, 1250);
 }
 
