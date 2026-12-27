@@ -1,5 +1,5 @@
 // Oyunun kuralları ve metinleri; ekrana dokunmaz. Testi: node --test araclar/
-import { uyum } from "./uyum.js?v=99e14105";
+import { uyum } from "./uyum.js?v=9394b9e3";
 
 export const HEDEF = 5;
 
@@ -29,10 +29,14 @@ export const KISILER = [
 export const arkadas = (puanlar, ad = "") => ({ id: "arkadas", ad: ad || "Arkadaşın", ikiniz: ad ? `${ad} ve sen` : "Arkadaşın ve sen", puanlar });
 
 // kisi varsa yalnız onun puanladığı yapımlar sorulur ve sonuç yalnız onunla çıkar.
+// secilen: ziyaretçinin ya da arkadaşının katalogdan seçtikleri; hepsi sorulur. Yoksa hazır liste.
 // eski: geri dönülen yapımların önceki puanı; yalnız düğmede işaretlenir, hesaba girmez.
-export const yeniOyun = (kisi = null) => ({ sira: 0, puanlar: {}, eski: {}, kisi });
-const liste = (o) => (o.kisi ? YAPIMLAR.filter((y) => y.id in o.kisi.puanlar) : YAPIMLAR);
-export const hedef = (o) => Math.min(HEDEF, liste(o).length);
+export function yeniOyun(kisi = null, secilen = null) {
+  const yapimlar = secilen ?? (kisi ? YAPIMLAR.filter((y) => y.id in kisi.puanlar) : YAPIMLAR);
+  return { sira: 0, puanlar: {}, eski: {}, kisi, ozel: !!secilen, yapimlar };
+}
+const liste = (o) => o.yapimlar;
+export const hedef = (o) => (o.ozel ? liste(o).length : Math.min(HEDEF, liste(o).length));
 export const verilen = (o) => Object.keys(o.puanlar).length;
 export const bitti = (o) => verilen(o) >= hedef(o) || o.sira >= liste(o).length;
 export const yapim = (o) => liste(o)[o.sira];
@@ -56,6 +60,10 @@ export function geriAl(o) {
 /** Tek yapımda iki puanın karşılaştırması. */
 export function karsilastirma(y, sen, kisi) {
   const fark = sen - kisi.puanlar[y.id];
+  if (!y.adI && Math.abs(fark) !== 1) { // eki bilinmeyen ad çekimlenmez; ad zaten başlıkta
+    if (fark === 0) return `İkiniz de ${sen} vermişsiniz.`;
+    return fark > 0 ? "Sen daha çok beğenmişsin." : `${kisi.ad} senden daha çok beğenmiş.`;
+  }
   if (fark === 0) return `İkiniz de ${y.adE} ${sen} vermişsiniz.`;
   if (Math.abs(fark) === 1) return "Puanlarınız birbirine çok yakın.";
   if (fark > 0 && !kisi.adDen) return `${y.adI} sen daha çok beğenmişsin.`;
@@ -69,15 +77,16 @@ export function arasinda(n) {
 }
 
 /** Aynı bulgunun iki söylenişi: ekranda ziyaretçiye, paylaşım kartında onun ağzından. */
-function bulgu(ortak) {
-  const ad = (o) => YAPIMLAR.find((y) => y.id === o.yapim);
+function bulgu(ortak, yapimlar) {
+  const ad = (o) => yapimlar.find((y) => y.id === o.yapim);
+  const eksiz = (o, ekranda, kartta) => !ad(o).adI && [`${ekranda}: ${ad(o).ad}`, `${kartta}: ${ad(o).ad}`];
   const enYuksek = [...ortak].sort((x, y) => y.a + y.b - x.a - x.b).find((o) => Math.min(o.a, o.b) >= 8);
-  if (enYuksek) return [`İkiniz de ${ad(enYuksek).adI} çok beğenmişsiniz.`, `${ad(enYuksek).adI} ikimiz de çok beğendik.`];
+  if (enYuksek) return eksiz(enYuksek, "İkinizin favorisi", "İkimizin favorisi") || [`İkiniz de ${ad(enYuksek).adI} çok beğenmişsiniz.`, `${ad(enYuksek).adI} ikimiz de çok beğendik.`];
   const enDusuk = [...ortak].sort((x, y) => x.a + x.b - y.a - y.b).find((o) => Math.max(o.a, o.b) <= 4);
-  if (enDusuk) return [`İkiniz de ${ad(enDusuk).adI} beğenmemişsiniz.`, `${ad(enDusuk).adI} ikimiz de beğenmedik.`];
+  if (enDusuk) return eksiz(enDusuk, "İkiniz de beğenmemişsiniz", "İkimiz de beğenmedik") || [`İkiniz de ${ad(enDusuk).adI} beğenmemişsiniz.`, `${ad(enDusuk).adI} ikimiz de beğenmedik.`];
   const enYakin = [...ortak].sort((x, y) => x.fark - y.fark)[0];
   return enYakin?.fark <= 1
-    ? [`En yakın puanları ${ad(enYakin).adE} vermişsiniz.`, `En yakın puanları ${ad(enYakin).adE} verdik.`]
+    ? eksiz(enYakin, "En yakın puanınız", "En yakın puanımız") || [`En yakın puanları ${ad(enYakin).adE} vermişsiniz.`, `En yakın puanları ${ad(enYakin).adE} verdik.`]
     : ["Zevkleriniz birbirinden farklı.", "Zevklerimiz birbirinden farklı."];
 }
 
@@ -85,7 +94,7 @@ function bulgu(ortak) {
 function ortakSatir(u) {
   if (u.yuzde === null) return ["", ""];
   if (u.ortak.every((o) => o.fark === 0)) {
-    const hepsi = `${u.toplam} yapımın ${{ 4: "4’üne", 5: "5’ine" }[u.toplam]} de aynı puanı`;
+    const hepsi = `${u.toplam} yapımın ${{ 4: "4’üne", 5: "5’ine", 6: "6’sına", 7: "7’sine", 8: "8’ine" }[u.toplam]} de aynı puanı`;
     return [`${hepsi} verdiniz.`, `${hepsi} verdik.`];
   }
   // Uygulamadaki kural: düşük yüzde "çoğunda aynı fikirdesiniz" ile çelişmesin (MatchLine.make). Sitede azınlık da yazılmaz.
@@ -108,13 +117,13 @@ export function sonuc(o) {
   const kisiler = adaylar.map((k) => {
     const u = uyum(o.puanlar, k.puanlar);
     const [satir, kartSatiri] = ortakSatir(u);
-    const [baslik, kartBasligi] = bulgu(u.ortak);
+    const [baslik, kartBasligi] = bulgu(u.ortak, o.yapimlar);
     return { id: k.id, ad: k.ad, yuzde: u.yuzde, toplam: u.toplam, ayni: u.ayni, baslik, kartBasligi, satir, kartSatiri };
   }).sort((x, y) => (y.yuzde ?? 0) - (x.yuzde ?? 0));
   const enYakin = adaylar.find((k) => k.id === kisiler[0].id);
   return {
     bilinmiyor: kisiler[0].yuzde === null,
     kisiler,
-    puanlar: YAPIMLAR.filter((y) => y.id in o.puanlar && y.id in enYakin.puanlar).map((y) => ({ ...y, sen: o.puanlar[y.id], o: enYakin.puanlar[y.id] })),
+    puanlar: o.yapimlar.filter((y) => y.id in o.puanlar && y.id in enYakin.puanlar).map((y) => ({ ...y, sen: o.puanlar[y.id], o: enYakin.puanlar[y.id] })),
   };
 }

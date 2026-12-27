@@ -21,16 +21,18 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/gorsel/simge-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/gorsel/simge-180.png">
   <link rel="preload" href="/yazi/romkom-siyah.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/ana.css?v=99e14105">
-  <link rel="stylesheet" href="/oyun.css?v=99e14105">
-  <link rel="stylesheet" href="/bolumler.css?v=99e14105">
-  <link rel="modulepreload" href="/oyun.js?v=99e14105">
-  <link rel="modulepreload" href="/uyum.js?v=99e14105">
-  <link rel="modulepreload" href="/baglanti.js?v=99e14105">
-  <link rel="modulepreload" href="/hareket.js?v=99e14105">
-  <link rel="modulepreload" href="/paylas.js?v=99e14105">
-  <link rel="modulepreload" href="/kart.js?v=99e14105">
-  <script type="module" src="/sayfa.js?v=99e14105"></script>
+  <link rel="stylesheet" href="/ana.css?v=9394b9e3">
+  <link rel="stylesheet" href="/oyun.css?v=9394b9e3">
+  <link rel="stylesheet" href="/bolumler.css?v=9394b9e3">
+  <link rel="modulepreload" href="/oyun.js?v=9394b9e3">
+  <link rel="modulepreload" href="/uyum.js?v=9394b9e3">
+  <link rel="modulepreload" href="/baglanti.js?v=9394b9e3">
+  <link rel="modulepreload" href="/katalog.js?v=9394b9e3">
+  <link rel="modulepreload" href="/secim.js?v=9394b9e3">
+  <link rel="modulepreload" href="/hareket.js?v=9394b9e3">
+  <link rel="modulepreload" href="/paylas.js?v=9394b9e3">
+  <link rel="modulepreload" href="/kart.js?v=9394b9e3">
+  <script type="module" src="/sayfa.js?v=9394b9e3"></script>
 </head>
 <body>
   <main>
@@ -61,8 +63,33 @@
               <button type="button" value="9">9</button>
               <button type="button" value="10">10</button>
             </div>
+            <button class="onceki" id="kendin-sec" type="button">Arkadaşına liste hazırla</button>
             <button class="onceki" id="onceki" type="button" hidden>Önceki yapım</button>
             <button class="gec" id="gec" type="button">İzlemedim</button>
+          </div>
+        </div>
+        <div class="secim" id="secim" aria-labelledby="secim-baslik" hidden>
+          <div class="yanit-ust">
+            <h2 class="ekran-basligi" id="secim-baslik" tabindex="-1">Yapımlarını seç</h2>
+            <p class="oyun-ilerleme" id="secim-sayac">0 / 5 yapım</p>
+          </div>
+          <p>Beş ila sekiz yapım seç, puanla ve arkadaşına gönder. Onun da bildiği yapımları seç.</p>
+          <div class="secilenler-yeri">
+            <p id="secilenler-bos">Seçtiklerin burada görünür.</p>
+            <ul class="secilenler" id="secilenler" aria-label="Seçtiklerin"></ul>
+          </div>
+          <input class="secim-ara" id="secim-ara" type="search" placeholder="Dizi, film ya da oyun ara" aria-label="Dizi, film ya da oyun ara" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+          <div class="secim-tur" id="secim-tur" role="group" aria-label="Tür">
+            <button type="button" value="" aria-pressed="true">Hepsi</button>
+            <button type="button" value="dizi" aria-pressed="false">Dizi</button>
+            <button type="button" value="film" aria-pressed="false">Film</button>
+            <button type="button" value="oyun" aria-pressed="false">Oyun</button>
+          </div>
+          <ul class="secim-liste" id="secim-liste" aria-label="Yapımlar"></ul>
+          <p class="secim-durum" id="secim-durum" role="status"></p>
+          <div class="yanit-islemler">
+            <button class="oyun-dugme birincil" id="secim-bitti" type="button" disabled>Puanlamaya geç</button>
+            <button class="oyun-dugme ikincil" id="secim-vazgec" type="button">Vazgeç</button>
           </div>
         </div>
         <div class="yanit" id="yanit" aria-labelledby="yanit-baslik" hidden>
@@ -88,8 +115,8 @@
               <div class="uyum-metin">
                 <p class="uyum-ust" id="uyum-ust">Zevkine en yakın profil</p>
                 <strong class="uyum-kisi" id="uyum-kisi">Can</strong>
-                <p class="uyum-oran"><span class="uyum-isaret">%</span><strong id="uyum-yuzde">73</strong></p>
-                <p class="uyum-etiket">Tahmini zevk uyumu</p>
+                <p class="uyum-oran" id="uyum-oran"><span class="uyum-isaret">%</span><strong id="uyum-yuzde">73</strong></p>
+                <p class="uyum-etiket" id="uyum-etiket">Tahmini zevk uyumu</p>
               </div>
               <img class="uyum-portre" id="uyum-portre" src="/gorsel/portre-can.webp" width="1254" height="1254" alt="" loading="lazy">
             </div>
@@ -109,6 +136,7 @@
               <div>
                 <p class="oyun-ilerleme" id="sonuc-ilerleme">0 / 5 yapım</p>
                 <p id="eksik-metni">Sırada yapım kalmadı. Zevk uyumu için en az dört yapımı puanlaman gerekir.</p>
+              <button class="gonder-sec" id="eksik-sec" type="button" hidden>Kendi listeni yap, sen gönder</button>
               </div>
               <img class="uyum-portre" src="/gorsel/afis-marti.webp" width="1440" height="1086" alt="" loading="lazy" decoding="async">
             </div>
@@ -135,6 +163,7 @@
         <p class="ekran-okuyucu" id="duyuru" aria-live="polite" aria-atomic="true"></p>
       </div>
 
+      <p id="yukleniyor" role="status" hidden>Liste yükleniyor.</p>
       <div class="soru" id="oyun-metni">
         <div class="soru-giris">
           <p class="oyun-tanitim">Dizi, film ve oyun zevkini paylaşan insanlarla tanış.</p>
@@ -284,6 +313,7 @@
         <button class="oyun-dugme birincil" id="gonder-paylas" type="button">Gönder</button>
         <button class="oyun-dugme ikincil" id="gonder-kopyala" type="button">Kopyala</button>
       </div>
+      <button class="gonder-sec" id="gonder-sec" type="button">Kendi yapımlarını seçerek gönder</button>
       <p class="gonder-not">Bağlantıyı açan herkes içindeki adı ve puanları görebilir.</p>
       <p class="paylasim-durum" id="gonder-durum" role="status"></p>
     </div>
