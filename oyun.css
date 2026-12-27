@@ -36,6 +36,7 @@
 .oyun[data-ekran="sonuc"] { background: var(--mavi); }
 .oyun[data-ekran="sonuc"][data-uyum="can"] { background: #afcec2; }
 .oyun[data-ekran="sonuc"][data-uyum="defne"] { background: var(--gul); }
+.oyun[data-ekran="sonuc"][data-uyum="arkadas"] { background: var(--bal); }
 .oyun[data-ekran="yanit"]::before, .oyun[data-ekran="sonuc"]::before { opacity: 0; }
 
 /* Renkler ekranla birlikte akar. Kapanan yarı, kapanana kadar kendi rengini korur. */
@@ -254,6 +255,34 @@
   object-fit: cover;
   object-position: center 15%;
 }
+.oyun[data-uyum="arkadas"] .uyum-portre { object-position: center 40%; }
+.uyum-kisi { overflow-wrap: anywhere; }
+
+/* İki kişinin ortak sonucu: her yapımda iki puan yan yana. */
+.ikili {
+  inline-size: min(100%, 36rem);
+  margin-block: var(--bos-1);
+  border-collapse: collapse;
+  text-align: start;
+}
+.ikili :is(th, td) { padding-block: var(--bos-1); }
+.ikili thead th {
+  inline-size: 4.75rem;
+  font-size: var(--yazi-kucuk);
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: end;
+  vertical-align: bottom;
+  overflow-wrap: anywhere;
+}
+.ikili tbody tr { border-block-start: 1px solid rgb(35 21 49 / .28); }
+.ikili tbody th {
+  font: var(--orta) var(--yazi-vurgu)/1.2 var(--serif);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.ikili small { display: block; font: 650 var(--yazi-kucuk)/1.3 var(--sans); }
+.ikili tbody td { font: var(--siyah) var(--yazi-alt-baslik)/1.1 var(--serif); text-align: end; }
 
 .sonuc-baslik { max-inline-size: 28ch; text-wrap: balance; }
 .sonuc-islemler {
@@ -363,6 +392,7 @@
     min-inline-size: 0;
   }
   .uyum-metin { margin: 0; }
+  .oyun[data-uyum="arkadas"] .uyum-birinci { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
   .uyum-portre {
     position: static;
     justify-self: end;
@@ -377,7 +407,9 @@
     inline-size: min(100%, 16rem);
     aspect-ratio: 1440 / 1086;
   }
-  .sonuc-islemler .oyun-dugme { padding-inline: var(--bos-3); }
+  .sonuc-islemler { column-gap: var(--bos-5); }
+  .sonuc-islemler .birincil { padding-inline: var(--bos-3); }
+  .sonuc-islemler .ikincil { padding-inline: 0; }
   .sonuc-puanlar { font-size: var(--yazi-kucuk); }
 }
 
@@ -414,7 +446,7 @@ html:has(.paylasim.acik) { background: #4a374a; }
   font: var(--siyah) var(--yazi-alt-baslik)/1.1 var(--serif);
   letter-spacing: -.03em;
 }
-#paylasim-kapat {
+.paylasim-kapat {
   padding-inline: var(--bos-2);
   font-weight: 700;
   text-decoration: underline;
@@ -463,20 +495,33 @@ html:has(.paylasim.acik) { background: #4a374a; }
   outline-offset: -1px;
   text-decoration: none;
 }
-.paylasim button:focus-visible { outline: 3px solid #8b301f; outline-offset: calc(-1 * var(--bos-1)); }
+.paylasim :is(button, input):focus-visible { outline: 3px solid #8b301f; outline-offset: calc(-1 * var(--bos-1)); }
 .paylasim .birincil:focus-visible { outline-color: var(--bal); }
 .paylasim button:disabled { background: #e6d9d1; color: #665161; cursor: default; }
-#paylasim-durum { font-size: var(--yazi-kucuk); }
-#paylasim-durum:empty { margin-block-start: calc(-1 * var(--bos-2)); }
+.paylasim-durum, .gonder-not { font-size: var(--yazi-kucuk); }
+.gonder-ad { display: grid; gap: var(--bos-1); font-size: var(--yazi-kucuk); font-weight: 700; user-select: auto; -webkit-user-select: auto; }
+.gonder-ad:active { transform: none; }
+.gonder-adres, .gonder-ad input {
+  inline-size: 100%;
+  min-block-size: var(--dokunma);
+  padding-inline: var(--bos-3);
+  border: 1px solid #806d75;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: 500 var(--yazi-metin)/1.45 var(--sans);
+  text-overflow: ellipsis;
+}
+.paylasim-durum:empty { margin-block-start: calc(-1 * var(--bos-2)); }
 
 @media (orientation: landscape) and (max-height: 30rem) {
-  .paylasim[open] {
+  #paylasim[open] {
     display: flex;
     flex-direction: column;
     block-size: calc(100dvh - 2 * var(--bos-4));
   }
   .paylasim-ust { flex-shrink: 0; }
-  .paylasim-icerik {
+  #paylasim .paylasim-icerik {
     flex: 1 1 auto;
     min-block-size: 0;
     grid-template-rows: auto minmax(var(--bos-8), 1fr) auto auto;

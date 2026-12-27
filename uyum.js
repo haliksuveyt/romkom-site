@@ -1,7 +1,7 @@
 // Uygulamadaki uyum hesabının aynısı: OrtakCore Affinity.swift, Matching.swift, Compatibility.swift, MatchLine.swift.
 // Sayılar orada değişirse burada da değişir; araclar/site-uyum.test.mjs ikisini aynı örneklerle karşılaştırır.
 const AGIRLIK = { ortak: 8, yayilim: 2, kisi: 6 };
-const EN_AZ_ORTAK = 4;
+export const EN_AZ_ORTAK = 4;
 
 // Swift .rounded() yarımı sıfırdan uzağa yuvarlar; bu değerler hiç eksi olmaz.
 const yuzde = (v) => Math.floor(50 + 50 * Math.tanh(2.5 * v) + 0.5);

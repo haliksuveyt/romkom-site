@@ -1,5 +1,5 @@
 // Oyunun kuralları ve metinleri; ekrana dokunmaz. Testi: node --test araclar/
-import { uyum } from "./uyum.js?v=34872848";
+import { uyum } from "./uyum.js?v=99e14105";
 
 export const HEDEF = 5;
 
@@ -25,26 +25,32 @@ export const KISILER = [
   { id: "nisan", ad: "Nisan", adDen: "Nisan’dan", puanlar: puanla(5, 8, 7, 4, 10, 3, 9, 9, 6) },
 ];
 
+/** Bağlantıyla gelen gerçek arkadaş. Ad yazmadıysa "Arkadaşın" denir. Serbest ada Türkçe ek getirilmez. */
+export const arkadas = (puanlar, ad = "") => ({ id: "arkadas", ad: ad || "Arkadaşın", ikiniz: ad ? `${ad} ve sen` : "Arkadaşın ve sen", puanlar });
+
+// kisi varsa yalnız onun puanladığı yapımlar sorulur ve sonuç yalnız onunla çıkar.
 // eski: geri dönülen yapımların önceki puanı; yalnız düğmede işaretlenir, hesaba girmez.
-export const yeniOyun = () => ({ sira: 0, puanlar: {}, eski: {} });
+export const yeniOyun = (kisi = null) => ({ sira: 0, puanlar: {}, eski: {}, kisi });
+const liste = (o) => (o.kisi ? YAPIMLAR.filter((y) => y.id in o.kisi.puanlar) : YAPIMLAR);
+export const hedef = (o) => Math.min(HEDEF, liste(o).length);
 export const verilen = (o) => Object.keys(o.puanlar).length;
-export const bitti = (o) => verilen(o) >= HEDEF || o.sira >= YAPIMLAR.length;
-export const yapim = (o) => YAPIMLAR[o.sira];
+export const bitti = (o) => verilen(o) >= hedef(o) || o.sira >= liste(o).length;
+export const yapim = (o) => liste(o)[o.sira];
 
 /** puan null ise yapım geçilir, yerine sıradaki gelir. */
 export function cevapla(o, puan) {
   if (bitti(o)) return o;
   if (puan !== null && !(Number.isInteger(puan) && puan >= 1 && puan <= 10)) throw new RangeError(`geçersiz puan: ${puan}`);
   const { [yapim(o).id]: _, ...eski } = o.eski;
-  return { sira: o.sira + 1, puanlar: puan === null ? o.puanlar : { ...o.puanlar, [yapim(o).id]: puan }, eski };
+  return { ...o, sira: o.sira + 1, puanlar: puan === null ? o.puanlar : { ...o.puanlar, [yapim(o).id]: puan }, eski };
 }
 
 /** Bir önceki yapıma döner. Puanı sayılmaz, yeniden verilince bir kez sayılır. */
 export function geriAl(o) {
   if (o.sira === 0) return o;
-  const { id } = YAPIMLAR[o.sira - 1];
+  const { id } = liste(o)[o.sira - 1];
   const { [id]: puan, ...puanlar } = o.puanlar;
-  return { sira: o.sira - 1, puanlar, eski: puan === undefined ? o.eski : { ...o.eski, [id]: puan } };
+  return { ...o, sira: o.sira - 1, puanlar, eski: puan === undefined ? o.eski : { ...o.eski, [id]: puan } };
 }
 
 /** Tek yapımda iki puanın karşılaştırması. */
@@ -52,6 +58,7 @@ export function karsilastirma(y, sen, kisi) {
   const fark = sen - kisi.puanlar[y.id];
   if (fark === 0) return `İkiniz de ${y.adE} ${sen} vermişsiniz.`;
   if (Math.abs(fark) === 1) return "Puanlarınız birbirine çok yakın.";
+  if (fark > 0 && !kisi.adDen) return `${y.adI} sen daha çok beğenmişsin.`;
   return fark > 0 ? `${y.adI} ${kisi.adDen} daha çok beğenmişsin.` : `${kisi.ad} ${y.adI} senden daha çok beğenmiş.`;
 }
 
@@ -88,18 +95,26 @@ function ortakSatir(u) {
   return [`${cogu} fikirdesiniz.`, `${cogu} fikirdeyiz.`];
 }
 
+/** Ortak sonuç tablosunun satır notları: aynı puanlar ve belirgin en büyük ayrılık. */
+export function puanNotlari(puanlar) {
+  const fark = (y) => Math.abs(y.sen - y.o);
+  const enCok = puanlar.reduce((a, b) => (fark(b) > fark(a) ? b : a));
+  return puanlar.map((y) => (fark(y) === 0 ? "Aynı puan" : y === enCok && fark(y) >= 3 ? "En büyük fark" : ""));
+}
+
 /** Kişiler en uyumlu önce. Yüzde için yeterli puan yoksa yuzde null, sıra KISILER sırasıdır. */
 export function sonuc(o) {
-  const kisiler = KISILER.map((k) => {
+  const adaylar = o.kisi ? [o.kisi] : KISILER;
+  const kisiler = adaylar.map((k) => {
     const u = uyum(o.puanlar, k.puanlar);
     const [satir, kartSatiri] = ortakSatir(u);
     const [baslik, kartBasligi] = bulgu(u.ortak);
     return { id: k.id, ad: k.ad, yuzde: u.yuzde, toplam: u.toplam, ayni: u.ayni, baslik, kartBasligi, satir, kartSatiri };
   }).sort((x, y) => (y.yuzde ?? 0) - (x.yuzde ?? 0));
-  const enYakin = KISILER.find((k) => k.id === kisiler[0].id);
+  const enYakin = adaylar.find((k) => k.id === kisiler[0].id);
   return {
     bilinmiyor: kisiler[0].yuzde === null,
     kisiler,
-    puanlar: YAPIMLAR.filter((y) => y.id in o.puanlar).map((y) => ({ ...y, sen: o.puanlar[y.id], o: enYakin.puanlar[y.id] })),
+    puanlar: YAPIMLAR.filter((y) => y.id in o.puanlar && y.id in enYakin.puanlar).map((y) => ({ ...y, sen: o.puanlar[y.id], o: enYakin.puanlar[y.id] })),
   };
 }

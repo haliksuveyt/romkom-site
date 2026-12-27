@@ -7,7 +7,10 @@ const KISI = {
   can: { zemin: "#afcec2", gorsel: "/gorsel/portre-can.webp", odak: [.72, 0] },
   defne: { zemin: "#e7bfaf", gorsel: "/gorsel/portre-defne.webp", odak: [.5, 0] },
   nisan: { zemin: "#bfd5de", gorsel: "/gorsel/portre-nisan.webp", odak: [.84, 0] },
+  arkadas: { zemin: "#f4d79c", gorsel: "/gorsel/eller.webp", odak: [.5, .4] },
 };
+// Gerçek arkadaşın adı ve puanları görsele yazılmaz; görsel onun haberi olmadan herkese açılabilir.
+const uyumBasligi = (kisi) => (kisi.id === "arkadas" ? "Arkadaşımla zevk uyumum" : `${kisi.ad} ile zevk uyumum`);
 
 const gorseller = new Map();
 function gorsel(yol) {
@@ -80,8 +83,8 @@ async function story(c, s) {
     sigdir(c, yapim.ad, { x: KENAR, y, boy: 120, agirlik: 900, aralik: -4.2 }, 762, 34);
     yazi(c, String(yapim.sen), { x: 1080 - KENAR, y, boy: 168, aralik: -6.7, sag: true });
   });
-  c.drawImage(portre, KENAR, 1140, 320, 320);
-  sigdir(c, `${kisi.ad} ile zevk uyumum`, { x: 408, y: 1236, boy: 60, agirlik: 600, aralik: -1.8 }, 616, 34);
+  kaplat(c, portre, KENAR, 1140, 320, 320, [.5, .4]);
+  sigdir(c, uyumBasligi(kisi), { x: 408, y: 1236, boy: 60, agirlik: 600, aralik: -1.8 }, 616, 34);
   yuzde(c, kisi.yuzde, { x: 408, y: 1440, boy: 200, aralik: -8.7 });
   imza(c, 1548);
 }
@@ -103,7 +106,7 @@ async function gonderi(c, s) {
   kaplat(c, portre, 500, 0, 580, 815, KISI[kisi.id].odak);
   c.drawImage(logo, KENAR, 56, 180, 36.71);
   c.fillStyle = MUREKKEP;
-  sigdir(c, `${kisi.ad} ile zevk uyumum`, { x: KENAR, y: 302, boy: 43, agirlik: 600, aralik: -1.2 }, 430, 34);
+  sigdir(c, uyumBasligi(kisi), { x: KENAR, y: 302, boy: 43, agirlik: 600, aralik: -1.2 }, kisi.id === "arkadas" ? 400 : 430, 34);
   yuzde(c, kisi.yuzde, { x: KENAR, y: 598, boy: 300, aralik: -20 });
   let boy = 84;
   let satirlar;

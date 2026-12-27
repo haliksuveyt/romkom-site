@@ -21,15 +21,16 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/gorsel/simge-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/gorsel/simge-180.png">
   <link rel="preload" href="/yazi/romkom-siyah.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/ana.css?v=34872848">
-  <link rel="stylesheet" href="/oyun.css?v=34872848">
-  <link rel="stylesheet" href="/bolumler.css?v=34872848">
-  <link rel="modulepreload" href="/oyun.js?v=34872848">
-  <link rel="modulepreload" href="/uyum.js?v=34872848">
-  <link rel="modulepreload" href="/hareket.js?v=34872848">
-  <link rel="modulepreload" href="/paylas.js?v=34872848">
-  <link rel="modulepreload" href="/kart.js?v=34872848">
-  <script type="module" src="/sayfa.js?v=34872848"></script>
+  <link rel="stylesheet" href="/ana.css?v=99e14105">
+  <link rel="stylesheet" href="/oyun.css?v=99e14105">
+  <link rel="stylesheet" href="/bolumler.css?v=99e14105">
+  <link rel="modulepreload" href="/oyun.js?v=99e14105">
+  <link rel="modulepreload" href="/uyum.js?v=99e14105">
+  <link rel="modulepreload" href="/baglanti.js?v=99e14105">
+  <link rel="modulepreload" href="/hareket.js?v=99e14105">
+  <link rel="modulepreload" href="/paylas.js?v=99e14105">
+  <link rel="modulepreload" href="/kart.js?v=99e14105">
+  <script type="module" src="/sayfa.js?v=99e14105"></script>
 </head>
 <body>
   <main>
@@ -41,8 +42,8 @@
       <div class="oyun-alani" id="oyun-alani" hidden>
         <div class="soru" id="soru" aria-labelledby="yapim">
           <div class="soru-giris">
-            <p class="oyun-tanitim">Dizi, film ve oyun zevkini paylaşan insanlarla tanış.</p>
-            <p class="oyun-yonerge">Beş yapımı puanla, üç örnek profil arasından zevkine en yakın olanı gör.</p>
+            <p class="oyun-tanitim" id="oyun-tanitim">Dizi, film ve oyun zevkini paylaşan insanlarla tanış.</p>
+            <p class="oyun-yonerge" id="oyun-yonerge">Beş yapımı puanla, üç örnek profil arasından zevkine en yakın olanı gör.</p>
           </div>
           <h2 class="yapim" id="yapim" tabindex="-1">Breaking Bad</h2>
           <div class="soru-kumanda">
@@ -72,7 +73,7 @@
           <div class="yanit-ana">
             <div class="karsilastir" id="karsilastir">
               <div><span id="senin-puanin"></span><b>Sen</b></div>
-              <div><span id="defnenin-puani"></span><b>Defne · Örnek profil</b></div>
+              <div><span id="defnenin-puani"></span><b id="karsi-ad">Defne · Örnek profil</b></div>
             </div>
             <p class="yorum" id="yorum"></p>
             <div class="yanit-islemler">
@@ -85,7 +86,7 @@
           <div class="sonuc-afis">
             <div class="uyum-birinci" id="uyum-birinci" data-kisi="can">
               <div class="uyum-metin">
-                <p class="uyum-ust">Zevkine en yakın profil</p>
+                <p class="uyum-ust" id="uyum-ust">Zevkine en yakın profil</p>
                 <strong class="uyum-kisi" id="uyum-kisi">Can</strong>
                 <p class="uyum-oran"><span class="uyum-isaret">%</span><strong id="uyum-yuzde">73</strong></p>
                 <p class="uyum-etiket">Tahmini zevk uyumu</p>
@@ -94,6 +95,11 @@
             </div>
             <h2 class="ekran-basligi sonuc-baslik" id="sonuc-baslik" tabindex="-1">İkiniz de Breaking Bad’i çok beğenmişsiniz.</h2>
             <p id="uyum-ortak">5 yapımın 4’ünde aynı fikirdesiniz.</p>
+            <table class="ikili" id="ikili" hidden>
+              <caption class="ekran-okuyucu">Puanlarınız</caption>
+              <thead><tr><td></td><th scope="col">Sen</th><th scope="col" id="ikili-ad">Arkadaşın</th></tr></thead>
+              <tbody id="ikili-puanlar"></tbody>
+            </table>
             <p id="uyum-kapsam" hidden>Sırada yapım kalmadı. Sonuç dört yapıma göre hesaplandı.</p>
             <details class="uyum-hesap" id="uyum-hesap">
               <summary>Nasıl hesaplanıyor?</summary>
@@ -102,12 +108,13 @@
             <div class="uyum-eksik" id="uyum-eksik" hidden>
               <div>
                 <p class="oyun-ilerleme" id="sonuc-ilerleme">0 / 5 yapım</p>
-                <p>Sırada yapım kalmadı. Zevk uyumu için en az dört yapımı puanlaman gerekir.</p>
+                <p id="eksik-metni">Sırada yapım kalmadı. Zevk uyumu için en az dört yapımı puanlaman gerekir.</p>
               </div>
               <img class="uyum-portre" src="/gorsel/afis-marti.webp" width="1440" height="1086" alt="" loading="lazy" decoding="async">
             </div>
             <div class="sonuc-islemler">
-              <button class="oyun-dugme birincil" id="sonuc-paylas" type="button">Sonucu paylaş</button>
+              <button class="oyun-dugme birincil" id="sonuc-karsilastir" type="button">Arkadaşınla karşılaştır</button>
+              <button class="oyun-dugme ikincil" id="sonuc-paylas" type="button">Sonucu paylaş</button>
               <button class="oyun-dugme ikincil" id="yeniden-basla" type="button">Yeniden başla</button>
             </div>
             <p class="uyum-diger" id="uyum-diger">
@@ -247,7 +254,7 @@
   <dialog class="paylasim" id="paylasim" aria-labelledby="paylasim-baslik">
     <header class="paylasim-ust">
       <h2 id="paylasim-baslik">Sonucunu paylaş</h2>
-      <button id="paylasim-kapat" type="button">Kapat</button>
+      <button class="paylasim-kapat" id="paylasim-kapat" type="button">Kapat</button>
     </header>
     <div class="paylasim-icerik">
       <div class="paylasim-bicim" id="paylasim-bicim" role="group" aria-label="Görsel biçimi">
@@ -259,7 +266,26 @@
         <button class="oyun-dugme birincil" id="paylasim-paylas" type="button" hidden>Paylaş</button>
         <button class="oyun-dugme birincil" id="paylasim-indir" type="button" disabled>Görseli indir</button>
       </div>
-      <p id="paylasim-durum" role="status"></p>
+      <p class="paylasim-durum" id="paylasim-durum" role="status"></p>
+    </div>
+  </dialog>
+  <dialog class="paylasim" id="gonder" aria-labelledby="gonder-baslik">
+    <header class="paylasim-ust">
+      <h2 id="gonder-baslik">Arkadaşınla karşılaştır</h2>
+      <button class="paylasim-kapat" type="button">Kapat</button>
+    </header>
+    <div class="paylasim-icerik">
+      <p id="gonder-metni"></p>
+      <label class="gonder-ad">Adın (isteğe bağlı)
+        <input id="gonder-ad" type="text" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done" spellcheck="false">
+      </label>
+      <input class="gonder-adres" id="gonder-adres" type="text" readonly aria-label="Bağlantı">
+      <div class="paylasim-islemler">
+        <button class="oyun-dugme birincil" id="gonder-paylas" type="button">Gönder</button>
+        <button class="oyun-dugme ikincil" id="gonder-kopyala" type="button">Kopyala</button>
+      </div>
+      <p class="gonder-not">Bağlantıyı açan herkes içindeki adı ve puanları görebilir.</p>
+      <p class="paylasim-durum" id="gonder-durum" role="status"></p>
     </div>
   </dialog>
 </body>
