@@ -1,9 +1,9 @@
-import { HEDEF, KISILER, arkadas, bitti, cevapla, geriAl, hedef, karsilastirma, puanNotlari, sonuc, verilen, yapim, yeniOyun } from "./oyun.js?v=9394b9e3";
-import { davetKodu, oku, ozelCoz, ozelDavetKodu, ozelSonucKodu, sonucKodu } from "./baglanti.js?v=9394b9e3";
-import { katalog, siraya } from "./katalog.js?v=9394b9e3";
-import { secimiBagla, secimiHazirla } from "./secim.js?v=9394b9e3";
-import * as paylasim from "./paylas.js?v=9394b9e3";
-import { gecis, hareketli, kaydir, yumusakAc } from "./hareket.js?v=9394b9e3";
+import { HEDEF, KISILER, arkadas, bitti, cevapla, geriAl, hedef, karsilastirma, puanNotlari, sonuc, verilen, yapim, yeniOyun } from "./oyun.js?v=906a6ba4";
+import { davetKodu, oku, ozelCoz, ozelDavetKodu, ozelSonucKodu, sonucKodu } from "./baglanti.js?v=906a6ba4";
+import { katalog, siraya } from "./katalog.js?v=906a6ba4";
+import { secimiBagla, secimiHazirla } from "./secim.js?v=906a6ba4";
+import * as paylasim from "./paylas.js?v=906a6ba4";
+import { gecis, hareketli, kaydir, yumusakAc } from "./hareket.js?v=906a6ba4";
 
 const sec = (id) => document.getElementById(id);
 const alan = sec("oyun");

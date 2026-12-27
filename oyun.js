@@ -1,5 +1,5 @@
 // Oyunun kuralları ve metinleri; ekrana dokunmaz. Testi: node --test araclar/
-import { uyum } from "./uyum.js?v=9394b9e3";
+import { uyum } from "./uyum.js?v=906a6ba4";
 
 export const HEDEF = 5;
 

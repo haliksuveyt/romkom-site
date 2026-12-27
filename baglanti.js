@@ -3,8 +3,8 @@
 // Sonda isteğe bağlı &ad=<ad> olur; yalnız gönderen yazarsa eklenir.
 // Haneler YAPIMLAR'ın sırasını izler: liste ya da sıra değişirse baştaki sürüm (1) artar, yoksa eski bağlantılar yanlış okunur.
 // Katalogdan seçilen liste: #k=2d<yapım><puan>.… davet, #k=2s<yapım><alıcı><gönderen>.… sonuç. Yapım, Wikidata numarası (36 tabanında).
-import { EN_AZ_ORTAK } from "./uyum.js?v=9394b9e3";
-import { HEDEF, YAPIMLAR } from "./oyun.js?v=9394b9e3";
+import { EN_AZ_ORTAK } from "./uyum.js?v=906a6ba4";
+import { HEDEF, YAPIMLAR } from "./oyun.js?v=906a6ba4";
 
 const KOD = /^#k=1([0-9a]{9})(?:-([0-9a]{9}))?(?![0-9a-z-])(?:&ad=([^&\s]*))?/;
 
