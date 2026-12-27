@@ -1,7 +1,6 @@
 // Yapım kataloğu ve arama. Veri: uret.py, Ortak/Resources/katalog.json'dan /katalog.json'u yazar; yalnız gerekince iner.
 // Arama kuralı uygulamayla aynı: OrtakCore Catalog.swift. Ek kuralı: InflectedName.swift.
 const TUR = { d: "dizi", f: "film", o: "oyun" };
-const RENKLER = ["gul", "bal", "leylak", "adacayi", "mavi"];
 const YONELME = { ı: "a", u: "a", i: "e", ü: "e", yı: "ya", yu: "ya", yi: "ye", yü: "ye", nı: "na", nu: "na", ni: "ne", nü: "ne" };
 
 /** Büyük küçük harf, Türkçe harf ve noktalama farkını yok sayar: "aski memnu" → Aşk-ı Memnu. */
@@ -33,9 +32,6 @@ export function katalogKur(satirlar) {
     },
   };
 }
-
-/** Oyunda sorulacak sıra; zemin rengi sıradan gelir. */
-export const siraya = (yapimlar) => yapimlar.map((y, i) => ({ ...y, renk: RENKLER[i % RENKLER.length] }));
 
 let inen = null;
 export function katalog() {

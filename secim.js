@@ -1,5 +1,5 @@
 // Yapım seçme ekranı: arama, tür, seçilenler. Seçim bitince bitince(yapimlar) çağrılır.
-import { katalog } from "./katalog.js?v=906a6ba4";
+import { katalog } from "./katalog.js?v=6991dcbd";
 
 export const EN_AZ = 5;
 export const EN_COK = 8;
@@ -23,6 +23,7 @@ function satir(y) {
   const dugme = kur("button", { type: "button", value: y.no },
     kur("span", { className: "secim-ad", textContent: y.ad }),
     kur("span", { className: "secim-bilgi", textContent: [TUR_ADI[y.tur], y.yil || ""].filter(Boolean).join(", ") }));
+  dugme.dataset.tur = y.tur;
   dugme.setAttribute("aria-pressed", String(secili(y.no)));
   return kur("li", {}, dugme);
 }

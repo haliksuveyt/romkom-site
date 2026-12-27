@@ -87,7 +87,7 @@
   .metin td::before {
     display: block;
     content: attr(data-ad);
-    font-weight: 700;
+    font-weight: var(--orta);
   }
 
   .hata { grid-template-columns: minmax(0, 1fr); }

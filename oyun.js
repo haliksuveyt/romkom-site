@@ -1,19 +1,21 @@
 // Oyunun kuralları ve metinleri; ekrana dokunmaz. Testi: node --test araclar/
-import { uyum } from "./uyum.js?v=906a6ba4";
+import { uyum } from "./uyum.js?v=6991dcbd";
 
 export const HEDEF = 5;
+// Her türün rengi sitenin her yerinde aynıdır (ana.css [data-tur]).
+export const TUR_RENK = { dizi: "gul", film: "mavi", oyun: "bal" };
 
 // adI / adE: adın belirtme ve yönelme hâli.
 export const YAPIMLAR = [
-  { id: "breaking-bad", ad: "Breaking Bad", tur: "dizi", renk: "gul", adI: "Breaking Bad’i", adE: "Breaking Bad’e" },
-  { id: "interstellar", ad: "Interstellar", tur: "film", renk: "bal", adI: "Interstellar’ı", adE: "Interstellar’a" },
-  { id: "ask-i-memnu", ad: "Aşk-ı Memnu", tur: "dizi", renk: "leylak", adI: "Aşk-ı Memnu’yu", adE: "Aşk-ı Memnu’ya" },
-  { id: "dark", ad: "Dark", tur: "dizi", renk: "adacayi", adI: "Dark’ı", adE: "Dark’a" },
-  { id: "it-takes-two", ad: "It Takes Two", tur: "oyun", renk: "mavi", adI: "It Takes Two’yu", adE: "It Takes Two’ya" },
-  { id: "game-of-thrones", ad: "Game of Thrones", tur: "dizi", renk: "gul", adI: "Game of Thrones’u", adE: "Game of Thrones’a" },
-  { id: "titanic", ad: "Titanic", tur: "film", renk: "mavi", adI: "Titanic’i", adE: "Titanic’e" },
-  { id: "minecraft", ad: "Minecraft", tur: "oyun", renk: "adacayi", adI: "Minecraft’ı", adE: "Minecraft’a" },
-  { id: "gibi", ad: "Gibi", tur: "dizi", renk: "bal", adI: "Gibi’yi", adE: "Gibi’ye" },
+  { id: "breaking-bad", ad: "Breaking Bad", tur: "dizi", adI: "Breaking Bad’i", adE: "Breaking Bad’e" },
+  { id: "interstellar", ad: "Interstellar", tur: "film", adI: "Interstellar’ı", adE: "Interstellar’a" },
+  { id: "ask-i-memnu", ad: "Aşk-ı Memnu", tur: "dizi", adI: "Aşk-ı Memnu’yu", adE: "Aşk-ı Memnu’ya" },
+  { id: "dark", ad: "Dark", tur: "dizi", adI: "Dark’ı", adE: "Dark’a" },
+  { id: "it-takes-two", ad: "It Takes Two", tur: "oyun", adI: "It Takes Two’yu", adE: "It Takes Two’ya" },
+  { id: "game-of-thrones", ad: "Game of Thrones", tur: "dizi", adI: "Game of Thrones’u", adE: "Game of Thrones’a" },
+  { id: "titanic", ad: "Titanic", tur: "film", adI: "Titanic’i", adE: "Titanic’e" },
+  { id: "minecraft", ad: "Minecraft", tur: "oyun", adI: "Minecraft’ı", adE: "Minecraft’a" },
+  { id: "gibi", ad: "Gibi", tur: "dizi", adI: "Gibi’yi", adE: "Gibi’ye" },
 ];
 
 const puanla = (...p) => Object.fromEntries(YAPIMLAR.map((y, i) => [y.id, p[i]]));

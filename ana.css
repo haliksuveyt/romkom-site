@@ -12,6 +12,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: Romkom;
+  src: url("/yazi/romkom-metin.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --murekkep: #231531;
@@ -22,7 +29,7 @@
   --mavi: #bfd5de;
   --mercan: #ef6549;
   --serif: Romkom, Georgia, serif;
-  --sans: system-ui, sans-serif;
+  --mesaj: system-ui, sans-serif; /* yalnız sohbet balonları */
   --siyah: 900;
   --orta: 600;
   --yazi-kucuk: .875rem;
@@ -55,12 +62,13 @@
   color: var(--murekkep);
   background: var(--gul);
   transition: background-color var(--sure-kucuk) var(--akis);
-  font: 500 var(--yazi-metin)/1.45 var(--sans);
+  font: 400 var(--yazi-metin)/1.45 var(--serif);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 [hidden] { display: none !important; }
+b, strong { font-weight: var(--orta); }
 img { display: block; max-width: 100%; height: auto; }
 button, a { color: inherit; }
 button {
@@ -139,6 +147,21 @@ a:not(.oyun-dugme):active { opacity: .6; }
 [data-renk="adacayi"] { --zemin: var(--adacayi); --daire: #95beab; }
 [data-renk="leylak"] { --zemin: var(--leylak); --daire: #bfa8ca; }
 [data-renk="mavi"] { --zemin: var(--mavi); --daire: #99bbcc; }
+
+/* Tür renkleri ve piksel çizimler. Çizim: 12 kare alt alta, 160 x 120 (küçüğü 80 x 60); tam katında gösterilir. */
+[data-tur="dizi"] { --tur: var(--gul); --cizim: url("/gorsel/tur-dizi.webp"); --cizim-kucuk: url("/gorsel/tur-dizi-kucuk.webp"); }
+[data-tur="film"] { --tur: var(--mavi); --cizim: url("/gorsel/tur-film.webp"); --cizim-kucuk: url("/gorsel/tur-film-kucuk.webp"); }
+[data-tur="oyun"] { --tur: var(--bal); --cizim: url("/gorsel/tur-oyun.webp"); --cizim-kucuk: url("/gorsel/tur-oyun-kucuk.webp"); }
+.tur-resim {
+  display: block;
+  inline-size: var(--en, 10rem);
+  aspect-ratio: 4 / 3;
+  background: var(--cizim) 0 0 / 100% 1200% no-repeat;
+  image-rendering: pixelated;
+}
+.tur-resim.kucuk { --en: 5rem; background-image: var(--cizim-kucuk); }
+.oynuyor .tur-resim { animation: cizim 1.4s steps(12, jump-none) 2; }
+@keyframes cizim { to { background-position-y: 100%; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

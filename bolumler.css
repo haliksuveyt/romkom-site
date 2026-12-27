@@ -27,13 +27,46 @@
   letter-spacing: -.025em;
   text-wrap: balance;
 }
-.rk-ekran-duzeni .rk-ekran-puanlama {
+.rk-ekran-duzeni :is(.rk-ekran-puanlama, .rk-ekran-ortak) {
   inline-size: min(100%, 32.5rem);
 }
-.rk-ekran-puanlama figcaption {
-  font: 750 var(--yazi-vurgu)/1.45 var(--sans);
-  letter-spacing: normal;
+.rk-uclu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--bos-2);
+  padding: 0;
+  list-style: none;
 }
+.rk-uclu li {
+  display: grid;
+  align-content: start;
+  padding: var(--bos-3) 0;
+  background: var(--tur);
+}
+.rk-uclu .tur-resim { justify-self: center; margin-block-end: var(--bos-2); }
+.rk-uclu :is(strong, span:last-child) { padding-inline: var(--bos-3); overflow-wrap: anywhere; }
+.rk-uclu strong { font: var(--siyah) var(--yazi-vurgu)/1.1 var(--serif); letter-spacing: -.02em; }
+.rk-uclu span:last-child { font-size: var(--yazi-kucuk); }
+
+.rk-ortak { inline-size: 100%; border-collapse: collapse; }
+.rk-ortak thead th { padding-block-end: var(--bos-1); font: var(--orta) var(--yazi-kucuk)/1.2 var(--serif); }
+.rk-ortak :is(td, thead th) { inline-size: 4rem; text-align: center; }
+.rk-ortak tbody tr { background: var(--tur); border-block-start: var(--bos-1) solid var(--leylak); }
+.rk-ortak tbody th { display: flex; align-items: center; gap: var(--bos-3); padding: var(--bos-1) var(--bos-2); font: var(--siyah) var(--yazi-vurgu)/1.1 var(--serif); letter-spacing: -.02em; text-align: start; }
+.rk-ortak small { display: block; font: 400 var(--yazi-kucuk)/1.45 var(--serif); letter-spacing: normal; }
+.rk-ortak tbody td { font: var(--siyah) var(--yazi-alt-baslik)/1 var(--serif); }
+
+.rk-sohbet { padding: var(--bos-3); background: #fcf5eb; }
+.rk-sohbet-kisi { display: flex; align-items: center; gap: var(--bos-3); font: var(--siyah) var(--yazi-alt-baslik)/1.1 var(--serif); letter-spacing: -.025em; }
+.rk-sohbet-kisi img { inline-size: 3rem; block-size: 3rem; border-radius: 50%; object-fit: cover; object-position: 45% 10%; }
+.rk-sohbet-konu { display: flex; align-items: center; gap: var(--bos-3); margin-block: var(--bos-3); padding: var(--bos-1) var(--bos-3); background: var(--tur); }
+.rk-sohbet-konu strong { display: block; font: var(--siyah) var(--yazi-vurgu)/1.1 var(--serif); }
+.rk-sohbet ol { display: grid; gap: var(--bos-1); padding: 0; list-style: none; font: 400 .9375rem/1.4 var(--mesaj); }
+.rk-sohbet li { position: relative; justify-self: start; max-inline-size: 85%; padding: var(--bos-2) var(--bos-3); border-radius: 1.125rem; background: #dfe8e0; }
+.rk-sohbet li:has(time) { margin-block-end: 1.375rem; }
+.rk-sohbet li.sen { justify-self: end; background: #fbd9c3; }
+.rk-sohbet time { position: absolute; inset: calc(100% + 2px) auto auto var(--bos-3); font-size: .75rem; line-height: 1.2; color: #665161; }
+.rk-sohbet .sen time { inset-inline: auto var(--bos-3); }
 .rk-ekran-duzeni .rk-ekran-sohbet {
   grid-area: 1 / 2 / span 2;
   place-self: center end;
@@ -45,9 +78,9 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.rk-portre-defne { background: var(--leylak); }
-.rk-portre-can { background: var(--bal); }
-.rk-portre-nisan { background: var(--mavi); }
+.rk-portre-defne { background: var(--gul); }
+.rk-portre-can { background: var(--mavi); }
+.rk-portre-nisan { background: var(--bal); }
 .rk-portre img {
   inline-size: 100%;
   block-size: 20rem;
@@ -68,7 +101,7 @@
   overflow-wrap: anywhere;
 }
 .rk-portre p { overflow-wrap: anywhere; }
-.rk-portre-uyum { font-size: var(--yazi-kucuk); font-weight: 750; }
+.rk-portre-uyum { font-size: var(--yazi-kucuk); font-weight: var(--orta); }
 .rk-portre-uyum:empty { display: none; }
 
 .rk-besli {
@@ -76,8 +109,16 @@
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: var(--bos-6) var(--bos-7);
   padding-block: var(--bos-7);
-  background: var(--adacayi);
+  background: var(--gul);
+  transition: background-color var(--sure-ekran) var(--akis);
 }
+.rk-besli:has(#besli-film:checked) { background: var(--mavi); }
+.rk-besli:has(#besli-oyun:checked) { background: var(--bal); }
+.rk-besli-resim { display: grid; justify-self: start; inline-size: 20rem; max-inline-size: 100%; margin-block-start: var(--bos-4); }
+.rk-besli-resim .tur-resim { --en: 100%; grid-area: 1 / 1; opacity: 0; transition: opacity 220ms var(--akis); }
+.rk-besli:has(#besli-dizi:checked) .tur-resim[data-tur="dizi"],
+.rk-besli:has(#besli-film:checked) .tur-resim[data-tur="film"],
+.rk-besli:has(#besli-oyun:checked) .tur-resim[data-tur="oyun"] { opacity: 1; }
 .rk-besli .rk-son-baslik { text-wrap: initial; }
 .rk-besli-giris p { margin-block-start: var(--bos-2); }
 .rk-besli-tur {
@@ -93,7 +134,7 @@
   min-block-size: var(--dokunma);
   min-inline-size: var(--dokunma);
   border-block-end: 3px solid transparent;
-  font-weight: 700;
+  font-weight: var(--orta);
   cursor: pointer;
 }
 .rk-besli-tur :checked + label { border-block-end-color: currentColor; }
@@ -137,8 +178,9 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
   gap: var(--bos-6) var(--bos-7);
   padding-block: var(--bos-7);
-  background: var(--mavi);
+  background: var(--adacayi);
 }
+.rk-sss-giris img { inline-size: 18.75rem; margin-block-start: var(--bos-5); image-rendering: pixelated; }
 .rk-sss .rk-son-baslik { text-wrap: initial; }
 .rk-sss dl {
   display: grid;
@@ -186,12 +228,18 @@
     margin-block-start: var(--bos-4);
   }
   .rk-ekran-duzeni figure,
-  .rk-ekran-duzeni .rk-ekran-puanlama,
+  .rk-ekran-duzeni :is(.rk-ekran-puanlama, .rk-ekran-ortak),
   .rk-ekran-duzeni .rk-ekran-sohbet {
     grid-area: auto;
     place-self: start end;
     inline-size: min(100%, 24.375rem);
   }
+
+  .rk-uclu .tur-resim { --en: 5rem; background-image: var(--cizim-kucuk); }
+  .rk-uclu :is(strong, span:last-child) { padding-inline: var(--bos-2); }
+  .rk-besli-resim { inline-size: 10rem; }
+  .rk-sss-giris { display: flex; align-items: center; justify-content: space-between; gap: var(--bos-3); }
+  .rk-sss-giris img { flex: none; inline-size: 9.375rem; margin: 0; }
 
   .rk-portreler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rk-portre-defne {

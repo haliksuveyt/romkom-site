@@ -146,3 +146,28 @@ export function kaydir(hedef, bitince) {
   };
   kare = requestAnimationFrame(adim);
 }
+
+/** Piksel çizimler: üstüne gelince, dokununca ve ilk göründüğünde bir tur oynar. */
+function cizimiOynat(kap) {
+  if (hareketli()) kap.classList.add("oynuyor");
+}
+export function cizimleriBagla() {
+  const kaplar = document.querySelectorAll("[data-oynat]");
+  const gozcu = new IntersectionObserver((girisler) => {
+    for (const { isIntersecting, target } of girisler) {
+      if (!isIntersecting) continue;
+      gozcu.unobserve(target);
+      cizimiOynat(target);
+    }
+  }, { threshold: .8 });
+  for (const kap of kaplar) {
+    kap.addEventListener("pointerenter", () => cizimiOynat(kap));
+    kap.addEventListener("animationend", () => kap.classList.remove("oynuyor"));
+    gozcu.observe(kap);
+  }
+  const besli = document.querySelector(".rk-besli-resim");
+  for (const oge of document.querySelectorAll(".rk-besli-tur input")) oge.addEventListener("change", () => cizimiOynat(besli));
+  for (const etiket of document.querySelectorAll(".rk-besli-tur label")) etiket.addEventListener("pointerenter", () => {
+    if (document.getElementById(etiket.htmlFor).checked) cizimiOynat(besli);
+  });
+}

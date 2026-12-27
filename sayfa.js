@@ -1,9 +1,9 @@
-import { HEDEF, KISILER, arkadas, bitti, cevapla, geriAl, hedef, karsilastirma, puanNotlari, sonuc, verilen, yapim, yeniOyun } from "./oyun.js?v=906a6ba4";
-import { davetKodu, oku, ozelCoz, ozelDavetKodu, ozelSonucKodu, sonucKodu } from "./baglanti.js?v=906a6ba4";
-import { katalog, siraya } from "./katalog.js?v=906a6ba4";
-import { secimiBagla, secimiHazirla } from "./secim.js?v=906a6ba4";
-import * as paylasim from "./paylas.js?v=906a6ba4";
-import { gecis, hareketli, kaydir, yumusakAc } from "./hareket.js?v=906a6ba4";
+import { HEDEF, KISILER, TUR_RENK, arkadas, bitti, cevapla, geriAl, hedef, karsilastirma, puanNotlari, sonuc, verilen, yapim, yeniOyun } from "./oyun.js?v=6991dcbd";
+import { davetKodu, oku, ozelCoz, ozelDavetKodu, ozelSonucKodu, sonucKodu } from "./baglanti.js?v=6991dcbd";
+import { katalog } from "./katalog.js?v=6991dcbd";
+import { secimiBagla, secimiHazirla } from "./secim.js?v=6991dcbd";
+import * as paylasim from "./paylas.js?v=6991dcbd";
+import { cizimleriBagla, gecis, hareketli, kaydir, yumusakAc } from "./hareket.js?v=6991dcbd";
 
 const sec = (id) => document.getElementById(id);
 const alan = sec("oyun");
@@ -61,7 +61,7 @@ function soruyuAc() {
 
 function soruyuYaz() {
   const y = yapim(oyun);
-  alan.dataset.renk = y.renk;
+  alan.dataset.renk = TUR_RENK[y.tur];
   sec("oyun-tanitim").textContent = oyun.kisi ? oyun.ozel ? `${oyun.kisi.ad} senin için ${SAYI[hedef(oyun)]} yapım seçti.` : `${oyun.kisi.ad} seni zevk karşılaştırmasına davet etti.`
     : kendi() ? "Önce sen puanla, sonra arkadaşına gönder." : "Dizi, film ve oyun zevkini paylaşan insanlarla tanış.";
   sec("oyun-yonerge").textContent = oyun.kisi ? oyun.ozel ? "Sen de puanla, zevk uyumunuzu gör." : `Aynı ${SAYI[hedef(oyun)]} yapımı puanla, zevk uyumunuzu gör.`
@@ -380,7 +380,7 @@ sec("gonder-sec").addEventListener("click", () => {
 secimiBagla({
   bitince(yapimlar) {
     if (location.hash) history.replaceState(null, "", location.pathname);
-    oyunuKur(null, siraya(yapimlar));
+    oyunuKur(null, yapimlar);
     profilleriYaz(null);
     soruyuAc();
   },
@@ -426,6 +426,7 @@ for (const p of [pencere, gonder]) {
   });
 }
 yumusakAc(sec("uyum-hesap"));
+cizimleriBagla();
 sec("basa-don").addEventListener("click", (olay) => {
   if (olay.ctrlKey || olay.metaKey || olay.shiftKey) return;
   olay.preventDefault();
@@ -437,8 +438,7 @@ document.addEventListener("touchstart", () => {}, { passive: true }); // iOS Saf
 async function gelenBaglanti() {
   const gelen = oku(location.hash);
   if (!gelen?.kalemler) return gelen;
-  const cozulen = ozelCoz(gelen, (await katalog()).bul);
-  return cozulen.secilen ? { ...cozulen, secilen: siraya(cozulen.secilen) } : cozulen;
+  return ozelCoz(gelen, (await katalog()).bul);
 }
 
 /** Davet, gelen sonuç, kendi listesi ya da örnek profillerle oyun. */

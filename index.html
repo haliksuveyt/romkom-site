@@ -21,18 +21,18 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/gorsel/simge-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/gorsel/simge-180.png">
   <link rel="preload" href="/yazi/romkom-siyah.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/ana.css?v=906a6ba4">
-  <link rel="stylesheet" href="/oyun.css?v=906a6ba4">
-  <link rel="stylesheet" href="/bolumler.css?v=906a6ba4">
-  <link rel="modulepreload" href="/oyun.js?v=906a6ba4">
-  <link rel="modulepreload" href="/uyum.js?v=906a6ba4">
-  <link rel="modulepreload" href="/baglanti.js?v=906a6ba4">
-  <link rel="modulepreload" href="/katalog.js?v=906a6ba4">
-  <link rel="modulepreload" href="/secim.js?v=906a6ba4">
-  <link rel="modulepreload" href="/hareket.js?v=906a6ba4">
-  <link rel="modulepreload" href="/paylas.js?v=906a6ba4">
-  <link rel="modulepreload" href="/kart.js?v=906a6ba4">
-  <script type="module" src="/sayfa.js?v=906a6ba4"></script>
+  <link rel="stylesheet" href="/ana.css?v=6991dcbd">
+  <link rel="stylesheet" href="/oyun.css?v=6991dcbd">
+  <link rel="stylesheet" href="/bolumler.css?v=6991dcbd">
+  <link rel="modulepreload" href="/oyun.js?v=6991dcbd">
+  <link rel="modulepreload" href="/uyum.js?v=6991dcbd">
+  <link rel="modulepreload" href="/baglanti.js?v=6991dcbd">
+  <link rel="modulepreload" href="/katalog.js?v=6991dcbd">
+  <link rel="modulepreload" href="/secim.js?v=6991dcbd">
+  <link rel="modulepreload" href="/hareket.js?v=6991dcbd">
+  <link rel="modulepreload" href="/paylas.js?v=6991dcbd">
+  <link rel="modulepreload" href="/kart.js?v=6991dcbd">
+  <script type="module" src="/sayfa.js?v=6991dcbd"></script>
 </head>
 <body>
   <main>
@@ -81,9 +81,9 @@
           <input class="secim-ara" id="secim-ara" type="search" placeholder="Dizi, film ya da oyun ara" aria-label="Dizi, film ya da oyun ara" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
           <div class="secim-tur" id="secim-tur" role="group" aria-label="Tür">
             <button type="button" value="" aria-pressed="true">Hepsi</button>
-            <button type="button" value="dizi" aria-pressed="false">Dizi</button>
-            <button type="button" value="film" aria-pressed="false">Film</button>
-            <button type="button" value="oyun" aria-pressed="false">Oyun</button>
+            <button type="button" value="dizi" data-tur="dizi" aria-pressed="false">Dizi</button>
+            <button type="button" value="film" data-tur="film" aria-pressed="false">Film</button>
+            <button type="button" value="oyun" data-tur="oyun" aria-pressed="false">Oyun</button>
           </div>
           <ul class="secim-liste" id="secim-liste" aria-label="Yapımlar"></ul>
           <p class="secim-durum" id="secim-durum" role="status"></p>
@@ -179,15 +179,39 @@
       <div class="rk-ekran-duzeni">
         <figure class="rk-ekran-puanlama">
           <figcaption>Günün üçlüsü</figcaption>
-          <img src="/gorsel/bolum-puanlama-sahne.webp" width="1206" height="693" alt="Günün üçlüsünde Among Us, Avrupa Yakası ve Interstellar." loading="lazy" decoding="async">
+          <ul class="rk-uclu">
+            <li data-tur="oyun" data-oynat><span class="tur-resim"></span><strong>Among Us</strong><span>Oyun</span></li>
+            <li data-tur="dizi" data-oynat><span class="tur-resim"></span><strong>Avrupa Yakası</strong><span>Dizi</span></li>
+            <li data-tur="film" data-oynat><span class="tur-resim"></span><strong>Interstellar</strong><span>Film</span></li>
+          </ul>
         </figure>
-        <figure>
-          <figcaption>Ortak yapımlar ve puanlar</figcaption>
-          <img src="/gorsel/bolum-ortak-yapimlar.webp" width="1206" height="945" alt="Ortak yapımlar ekranı. Dark için senin puanın 9, Defne’nin puanı 10." loading="lazy" decoding="async">
+        <figure class="rk-ekran-ortak">
+          <figcaption id="rk-ortak-baslik">Ortak yapımlar ve puanlar</figcaption>
+          <table class="rk-ortak" aria-labelledby="rk-ortak-baslik">
+            <thead><tr><td></td><th scope="col">Sen</th><th scope="col">Defne</th></tr></thead>
+            <tbody>
+              <tr data-tur="dizi" data-oynat><th scope="row"><span class="tur-resim kucuk"></span><span>Dark<small>Dizi</small></span></th><td>9</td><td>10</td></tr>
+              <tr data-tur="film" data-oynat><th scope="row"><span class="tur-resim kucuk"></span><span>Interstellar<small>Film</small></span></th><td>6</td><td>5</td></tr>
+              <tr data-tur="oyun" data-oynat><th scope="row"><span class="tur-resim kucuk"></span><span>It Takes Two<small>Oyun</small></span></th><td>8</td><td>8</td></tr>
+            </tbody>
+          </table>
         </figure>
         <figure class="rk-ekran-sohbet">
           <figcaption>Karşılıklı beğeniyle sohbet başlar</figcaption>
-          <img src="/gorsel/bolum-sohbet-dark.webp" width="1206" height="1657" alt="Defne’yle Dark üzerine örnek sohbet. Diziyi izlerken tuttukları notlardan söz ediyorlar." loading="lazy" decoding="async">
+          <div class="rk-sohbet">
+            <p class="rk-sohbet-kisi"><img src="/gorsel/portre-defne.webp" width="1254" height="1254" alt="" loading="lazy" decoding="async">Defne</p>
+            <div class="rk-sohbet-konu" data-tur="dizi" data-oynat>
+              <span class="tur-resim kucuk"></span>
+              <p><strong>Dark</strong>Sen 9, Defne 10</p>
+            </div>
+            <ol>
+              <li>başta hepsini aklımda tutarım sandım</li>
+              <li>sonra bi defter aldım <time>20:09</time></li>
+              <li class="sen">Ben soy ağacı çizmiştim. A3’e. <time>20:10</time></li>
+              <li>ya o kâğıt hâlâ duruyor mu <time>20:11</time></li>
+              <li class="sen">Duruyor. Bir çaya gösteririm <time>20:11</time></li>
+            </ol>
+          </div>
         </figure>
       </div>
     </section>
@@ -228,10 +252,15 @@
         <p>Dizi, film ve oyun için ayrı listeler oluşturabilirsin.</p>
         <fieldset class="rk-besli-tur">
           <legend class="ekran-okuyucu">Liste türü</legend>
-          <input class="ekran-okuyucu" type="radio" name="besli" id="besli-dizi" checked><label for="besli-dizi">Dizi</label>
-          <input class="ekran-okuyucu" type="radio" name="besli" id="besli-film"><label for="besli-film">Film</label>
-          <input class="ekran-okuyucu" type="radio" name="besli" id="besli-oyun"><label for="besli-oyun">Oyun</label>
+          <input class="ekran-okuyucu" type="radio" name="besli" id="besli-dizi" checked><label for="besli-dizi" data-tur="dizi">Dizi</label>
+          <input class="ekran-okuyucu" type="radio" name="besli" id="besli-film"><label for="besli-film" data-tur="film">Film</label>
+          <input class="ekran-okuyucu" type="radio" name="besli" id="besli-oyun"><label for="besli-oyun" data-tur="oyun">Oyun</label>
         </fieldset>
+        <div class="rk-besli-resim" data-oynat>
+          <span class="tur-resim" data-tur="dizi"></span>
+          <span class="tur-resim" data-tur="film"></span>
+          <span class="tur-resim" data-tur="oyun"></span>
+        </div>
       </div>
       <ol data-tur="dizi" aria-label="Dizi">
         <li>Dark</li>
@@ -257,7 +286,7 @@
     </section>
 
     <section class="rk-sss cerceve" aria-labelledby="rk-sss-baslik">
-      <h2 class="rk-son-baslik" id="rk-sss-baslik">Sık sorulan sorular</h2>
+      <div class="rk-sss-giris"><h2 class="rk-son-baslik" id="rk-sss-baslik">Sık sorulan sorular</h2><img src="/gorsel/piksel-marti.webp" width="300" height="207" alt="" loading="lazy" decoding="async"></div>
       <dl>
         <div><dt>Romkom ne zaman çıkacak?</dt><dd>Yakında App Store’da yayınlanacak.</dd></div>
         <div><dt>Android sürümü olacak&nbsp;mı?</dt><dd>Hayır, sadece iOS.</dd></div>
