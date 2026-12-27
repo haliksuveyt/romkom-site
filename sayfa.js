@@ -29,42 +29,17 @@ function basaDon(odak) {
   odak.focus({ preventScroll: true });
 }
 
-/** Yapım adını kutusuna sığan en büyük puntoyla, bir ya da birkaç satırda dizer. */
-function afiseSigdir(kutu, metin, satirlar) {
-  const { width, height } = kutu.getBoundingClientRect();
-  if (!width || !height) return;
-  const olcum = 100;
-  kutu.style.fontSize = `${olcum}px`;
-  let enBuyuk = { boyut: 0, satirlar: [] };
-  for (const secenek of satirlar.length > 1 ? [[metin], satirlar] : [[metin]]) {
-    const ogeler = secenek.map((yazi) => Object.assign(document.createElement("span"), { textContent: yazi }));
-    kutu.replaceChildren(...ogeler);
-    const enUzun = Math.max(...ogeler.map((o) => o.getBoundingClientRect().width));
-    const satirBoyu = ogeler[0].getBoundingClientRect().height / olcum;
-    const boyut = Math.floor(Math.min(width * .988 * olcum / enUzun, height / (secenek.length * satirBoyu + .24)));
-    const esik = secenek.length > 1 && width > height * 1.6 ? 1.5 : 1;
-    if (boyut > enBuyuk.boyut * esik) enBuyuk = { boyut, satirlar: ogeler };
-  }
-  kutu.replaceChildren(...enBuyuk.satirlar.flatMap((satir, i) => (i ? [" ", satir] : [satir])));
-  kutu.style.fontSize = `${enBuyuk.boyut}px`;
-}
-
-function basligiSigdir() {
-  if (!ekranlar.soru.hidden) afiseSigdir(sec("yapim"), yapim(oyun).ad, yapim(oyun).satir);
-}
-
 const ilerleme = () => `${verilen(oyun)} / ${HEDEF} puan`;
 
 function soruyuAc(odakla = true) {
   const y = yapim(oyun);
   alan.dataset.renk = y.renk;
   alan.classList.remove("esit");
-  sec("yapim").setAttribute("aria-label", y.ad);
+  sec("yapim").textContent = y.ad;
   sec("gec").textContent = y.tur === "oyun" ? "Oynamadım" : "İzlemedim";
   sec("soru-ilerleme").textContent = ilerleme();
   sec("duyuru").textContent = "";
   ekranAc("soru");
-  basligiSigdir();
   if (odakla) basaDon(sec("yapim"));
 }
 
@@ -220,5 +195,3 @@ sec("oyun-alani").hidden = false;
 sec("oyun-metni").hidden = true;
 soruyuAc(false);
 alan.dataset.hareket = "";
-window.addEventListener("resize", basligiSigdir);
-document.fonts.ready.then(basligiSigdir);

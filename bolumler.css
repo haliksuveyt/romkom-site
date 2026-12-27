@@ -1,18 +1,46 @@
-.rk-son-ust {
-  padding: 18px var(--kenar);
-  background: var(--gul);
+.rk-son-baslik {
+  font: var(--siyah) var(--yazi-baslik)/1.06 var(--serif);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
-.rk-son-ust h1 { margin: 0; }
-.rk-son-ust img { inline-size: 108px; }
-
-.rk-son-baslik {
-  font: var(--siyah) clamp(2.65rem, 6.35vw, 7.5rem)/.94 var(--serif);
-  letter-spacing: -.065em;
-  overflow-wrap: anywhere;
+.rk-ekranlar {
+  padding-block: var(--bos-6) var(--bos-7);
+  background: var(--leylak);
+}
+.rk-ekranlar > h2 { text-wrap: initial; }
+.rk-ekranlar img { inline-size: 100%; }
+.rk-ekran-duzeni {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bos-5) var(--bos-7);
+  margin-block-start: var(--bos-5);
+}
+.rk-ekran-duzeni figure {
+  inline-size: min(100%, 22.5rem);
+  justify-self: start;
+}
+.rk-ekran-duzeni figcaption {
+  margin-block-end: var(--bos-3);
+  font: var(--siyah) var(--yazi-alt-baslik)/1.12 var(--serif);
+  letter-spacing: -.025em;
   text-wrap: balance;
 }
+.rk-ekran-duzeni .rk-ekran-puanlama {
+  inline-size: min(100%, 32.5rem);
+}
+.rk-ekran-puanlama figcaption {
+  font: 750 var(--yazi-vurgu)/1.45 var(--sans);
+  letter-spacing: normal;
+}
+.rk-ekran-duzeni .rk-ekran-sohbet {
+  grid-area: 1 / 2 / span 2;
+  place-self: center end;
+  inline-size: min(100%, 24.375rem);
+}
 
+.rk-profiller { padding-block: var(--bos-7); background: #fcf5eb; }
 .rk-portreler {
   display: grid;
   grid-template-columns: minmax(0, 41fr) minmax(0, 25fr) minmax(0, 34fr);
@@ -22,252 +50,137 @@
 .rk-portre-nisan { background: var(--mavi); }
 .rk-portre img {
   inline-size: 100%;
-  block-size: clamp(360px, min(46vw, 75svh), 700px);
+  block-size: 20rem;
   object-fit: cover;
   object-position: center 34%;
 }
-.rk-portre-defne img { object-position: right 32%; }
-.rk-portre-nisan img { object-position: right 46%; }
+.rk-portre-defne img { object-position: right 33%; }
+.rk-portre-nisan img { object-position: right 38%; }
 .rk-portre-metni {
-  padding: clamp(14px, 1.8vw, 28px) var(--kenar) clamp(22px, 2.8vw, 42px);
+  display: grid;
+  grid-template-rows: auto auto minmax(calc(var(--yazi-kucuk) * 1.45), auto);
+  row-gap: var(--bos-1);
+  padding: var(--bos-3) var(--bos-4);
 }
 .rk-portre h3 {
-  margin: 0 0 .12em;
-  font: var(--siyah) clamp(2.85rem, 7.8vw, 9rem)/.9 var(--serif);
-  letter-spacing: -.065em;
+  font: var(--siyah) var(--yazi-alt-baslik)/1.1 var(--serif);
+  letter-spacing: -.035em;
   overflow-wrap: anywhere;
 }
-.rk-portre p {
-  font-size: clamp(1rem, 1.35vw, 1.3rem);
-  overflow-wrap: anywhere;
-}
-
-.rk-ekranlar {
-  padding-block: clamp(34px, 4.8vw, 76px) clamp(34px, 5.3vw, 88px);
-  background: var(--leylak);
-}
-
-.rk-ekranlar > h2 {
-  max-inline-size: 21ch;
-  margin-inline: var(--kenar);
-  text-wrap: initial;
-}
-
-.rk-ekranlar figure { margin: 0; }
-
-.rk-ekranlar .rk-ekran-puanlama {
-  margin-block: clamp(18px, 2.6vw, 38px) clamp(28px, 3.6vw, 58px);
-}
-
-.rk-ekran-puanlama figcaption {
-  margin: 0 var(--kenar) .65em;
-  font-size: clamp(1.125rem, 1.6vw, 1.6rem);
-  font-weight: 750;
-}
-
-.rk-ekran-puanlama img { inline-size: 100%; }
-
-.rk-ekran-duzeni {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  column-gap: clamp(22px, 4vw, 64px);
-  max-inline-size: 1240px;
-  margin-inline: auto;
-}
-
-.rk-ekran-duzeni figure {
-  display: grid;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
-  row-gap: 12px;
-  align-items: start;
-}
-
-.rk-ekran-duzeni figcaption {
-  max-inline-size: 23ch;
-  font: var(--siyah) clamp(1.65rem, 2.9vw, 3rem)/1 var(--serif);
-  letter-spacing: -.045em;
-  text-wrap: balance;
-}
-
-.rk-ekran-duzeni img { inline-size: 100%; }
-
-.rk-portre-uyum { margin-block-start: 4px; font-weight: 700; }
+.rk-portre p { overflow-wrap: anywhere; }
+.rk-portre-uyum { font-size: var(--yazi-kucuk); font-weight: 750; }
 .rk-portre-uyum:empty { display: none; }
 
 .rk-besli {
-  container-type: inline-size;
-  padding: clamp(36px, 4.8vw, 78px) var(--kenar) clamp(40px, 5.2vw, 84px);
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--bos-6) var(--bos-7);
+  padding-block: var(--bos-7);
   background: var(--adacayi);
 }
-
-.rk-besli-giris { margin-block-end: clamp(20px, 3vw, 45px); }
-.rk-besli-giris:has(.rk-besli-portre) {
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 1.8vw, 28px);
-}
-.rk-besli-portre { flex: none; inline-size: clamp(48px, 5.5vw, 86px); }
-
-.rk-besli .rk-son-baslik {
-  font-size: clamp(1.9rem, 4vw, 4.4rem);
-  text-wrap: initial;
-}
-
-.rk-besli-giris p { margin-block-start: .4em; }
-
+.rk-besli .rk-son-baslik { text-wrap: initial; }
+.rk-besli-giris p { margin-block-start: var(--bos-2); }
 .rk-besli ol {
-  margin: 0;
-  padding-inline-start: clamp(62px, 10cqw, 176px);
-  list-style: decimal outside;
-  font: var(--siyah) clamp(3.25rem, 13.3cqw, 14.5rem)/.93 var(--serif);
-  letter-spacing: -.065em;
+  padding-inline-start: var(--bos-6);
+  font: var(--siyah) var(--yazi-liste)/1.1 var(--serif);
+  letter-spacing: -.04em;
 }
-
 .rk-besli li {
-  padding-block: .07em .1em;
+  padding-block: var(--bos-2);
+  padding-inline-start: var(--bos-2);
   overflow-wrap: anywhere;
 }
-
 .rk-besli li::marker {
-  content: counter(list-item) ".\00a0\00a0";
-  font-size: .66em;
+  font-size: var(--yazi-vurgu);
+  font-weight: var(--orta);
   font-variant-numeric: lining-nums;
 }
 
 .rk-sss {
   display: grid;
-  grid-template-columns: minmax(0, .95fr) minmax(0, 2.05fr);
-  gap: clamp(20px, 4vw, 64px);
-  padding: clamp(36px, 5vw, 82px) var(--kenar);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+  gap: var(--bos-6) var(--bos-7);
+  padding-block: var(--bos-7);
   background: var(--mavi);
 }
-
-.rk-sss .rk-son-baslik {
-  font-size: clamp(2.6rem, 5.15vw, 6rem);
-  text-wrap: initial;
-}
-
+.rk-sss .rk-son-baslik { text-wrap: initial; }
 .rk-sss dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(22px, 3vw, 48px) clamp(16px, 2.6vw, 48px);
+  gap: var(--bos-5) var(--bos-6);
 }
-
 .rk-sss dt {
-  font: var(--siyah) clamp(1.45rem, 2.5vw, 2.75rem)/1 var(--serif);
-  letter-spacing: -.043em;
+  font: var(--siyah) var(--yazi-vurgu)/1.15 var(--serif);
+  letter-spacing: -.02em;
   overflow-wrap: anywhere;
-  text-wrap: balance;
 }
-
-.rk-sss dd {
-  margin-block-start: .42em;
-  font-size: clamp(1rem, 1.35vw, 1.25rem);
-}
+.rk-sss dd { margin-block-start: var(--bos-1); }
 
 .rk-kapanis {
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  min-block-size: 100svh;
+  grid-template: "baslik resim" 1fr "baglantilar resim" auto / minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: var(--bos-5);
   background: var(--mercan);
 }
-
 .rk-kapanis h2 {
-  padding: clamp(12px, 3svh, 28px) var(--kenar) 0;
-  font: var(--siyah) min(22vw, 29svh)/.88 var(--serif);
-  letter-spacing: -.075em;
+  grid-area: baslik;
+  align-self: center;
+  padding-block: var(--bos-4);
+  font: var(--siyah) var(--yazi-afis)/1 var(--serif);
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
 }
-
-.rk-kapanis-gorsel {
-  position: relative;
-  aspect-ratio: 2.08;
-}
-
+.rk-kapanis-gorsel { grid-area: resim; }
 .rk-kapanis-gorsel img {
-  position: absolute;
-  inset: 0;
   inline-size: 100%;
-  block-size: 100%;
+  block-size: 25rem;
   object-fit: cover;
-  object-position: center 38%;
+  object-position: center 53%;
 }
-
 .rk-kapanis nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 clamp(12px, 3vw, 54px);
-  padding: 6px var(--kenar);
-}
-
-.rk-kapanis a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 44px;
-  min-inline-size: 44px;
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
-  text-underline-offset: .24em;
-}
-
-@media (min-width: 48rem) {
-  .rk-son-ust {
-    position: absolute;
-    inset: 0 auto auto 0;
-    z-index: 1;
-    background: transparent;
-  }
-
-  .rk-ekran-duzeni { inline-size: calc(100% - 2 * var(--kenar)); }
+  grid-area: baglantilar;
+  padding-block-end: var(--bos-3);
 }
 
 @media (width < 48rem) {
-  .rk-portreler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rk-portre-defne { grid-column: 1 / -1; }
-  .rk-portre img { block-size: auto; aspect-ratio: 5 / 4; }
-  .rk-portre-defne img { aspect-ratio: 1.7; object-position: center 37%; }
-  .rk-portre-nisan img { object-position: 72% 29%; }
-  .rk-portre-metni { padding-inline: max(12px, calc(var(--kenar) * .74)); }
-  .rk-portre-defne .rk-portre-metni { padding-inline: var(--kenar); }
-
-  .rk-ekranlar { padding-inline: var(--kenar); }
-
-  .rk-ekranlar > h2, .rk-ekran-puanlama figcaption {
-    margin-inline: 0;
-  }
-
-  .rk-ekran-puanlama, .rk-ekran-duzeni {
-    max-inline-size: 430px;
-  }
-
+  .rk-ekranlar { padding-block: var(--bos-6); }
+  .rk-profiller, .rk-besli, .rk-sss { padding-block: var(--bos-5); }
   .rk-ekran-duzeni {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 26px;
-    margin-inline: 0;
+    margin-block-start: var(--bos-4);
+  }
+  .rk-ekran-duzeni figure,
+  .rk-ekran-duzeni .rk-ekran-puanlama,
+  .rk-ekran-duzeni .rk-ekran-sohbet {
+    grid-area: auto;
+    place-self: start end;
+    inline-size: min(100%, 24.375rem);
   }
 
-  .rk-ekran-duzeni figure {
-    grid-row: auto;
-    grid-template-rows: auto auto;
+  .rk-portreler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rk-portre-defne {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+    align-items: center;
   }
+  .rk-portre img { block-size: auto; aspect-ratio: 7 / 5; }
+  .rk-portre-defne img { aspect-ratio: 4 / 3; object-position: right 36%; }
+  .rk-portre-nisan img { object-position: 72% 29%; }
+  .rk-portre-metni { padding: var(--bos-2) var(--bos-3); }
 
-  .rk-besli ol {
-    padding-inline-start: clamp(34px, 11cqw, 74px);
-    font-size: clamp(2rem, 12.8cqw, 6.4rem);
-  }
-
-  .rk-sss { grid-template-columns: minmax(0, 1fr); }
-  .rk-sss dt { font-size: clamp(1.375rem, 5vw, 2.5rem); }
-
-  .rk-kapanis { min-block-size: 0; }
-  .rk-kapanis h2 { font-size: min(23vw, 11rem); }
-
-  .rk-kapanis-gorsel {
-    aspect-ratio: 1.36;
-  }
-
-  .rk-kapanis-gorsel img { object-position: center 44%; }
+  .rk-besli, .rk-sss { grid-template-columns: minmax(0, 1fr); gap: var(--bos-4); }
+  .rk-besli li { padding-block: var(--bos-1); }
+  .rk-sss dl { gap: var(--bos-3) var(--bos-5); }
 }
 
-@media (max-width: 430px) {
+@media (width < 55rem) {
+  .rk-kapanis {
+    grid-template: "baslik" auto "resim" auto "baglantilar" auto / minmax(0, 1fr);
+  }
+  .rk-kapanis-gorsel img { block-size: auto; max-block-size: 16rem; aspect-ratio: 1.65; }
+}
+
+@media (width < 30rem) {
   .rk-sss dl { grid-template-columns: minmax(0, 1fr); }
 }
