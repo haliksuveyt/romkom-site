@@ -1,5 +1,5 @@
 // Yapım seçme ekranı: arama, tür, seçilenler. Seçim bitince bitince(yapimlar) çağrılır.
-import { katalog } from "./katalog.js?v=cf8833ec";
+import { katalog } from "./katalog.js?v=1e999dca";
 
 export const EN_AZ = 5;
 export const EN_COK = 8;

@@ -1,10 +1,10 @@
-import { HEDEF, KISILER, TUR_RENK, arkadas, bitti, cevapla, geriAl, hedef, karsilastirma, puanNotlari, sonuc, verilen, yapim, yeniOyun } from "./oyun.js?v=cf8833ec";
-import { davetKodu, oku, ozelCoz, ozelDavetKodu, ozelSonucKodu, sonucKodu } from "./baglanti.js?v=cf8833ec";
-import { katalog } from "./katalog.js?v=cf8833ec";
-import { say } from "./sayac.js?v=cf8833ec";
-import { secimiBagla, secimiHazirla } from "./secim.js?v=cf8833ec";
-import * as paylasim from "./paylas.js?v=cf8833ec";
-import { cizimleriBagla, gecis, hareketli, kaydir, yumusakAc } from "./hareket.js?v=cf8833ec";
+import { HEDEF, KISILER, TUR_RENK, arkadas, bitti, cevapla, geriAl, hedef, karsilastirma, puanNotlari, sonuc, verilen, yapim, yeniOyun } from "./oyun.js?v=1e999dca";
+import { davetKodu, oku, ozelCoz, ozelDavetKodu, ozelSonucKodu, sonucKodu } from "./baglanti.js?v=1e999dca";
+import { katalog } from "./katalog.js?v=1e999dca";
+import { say } from "./sayac.js?v=1e999dca";
+import { secimiBagla, secimiHazirla } from "./secim.js?v=1e999dca";
+import * as paylasim from "./paylas.js?v=1e999dca";
+import { cizimleriBagla, gecis, hareketli, kaydir, yumusakAc } from "./hareket.js?v=1e999dca";
 
 const sec = (id) => document.getElementById(id);
 const alan = sec("oyun");

@@ -268,3 +268,4 @@
 @media (max-width: 29.98rem) {
   .rk-sss dl { grid-template-columns: minmax(0, 1fr); }
 }
+.rk-kapanis-metni .oyun-notu { margin-block-start: var(--bos-4); }
