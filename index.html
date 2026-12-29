@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; connect-src 'self' https://qxirydiaiooykiitofjr.supabase.co; base-uri 'none'; form-action 'none'">
   <title>Romkom: dizi, film ve oyun zevkini paylaşan insanlarla tanış</title>
   <meta name="description" content="Dizi, film ve oyun zevkini paylaşan insanlarla tanış.">
   <link rel="canonical" href="https://romkom.app/">
@@ -21,18 +21,19 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/gorsel/simge-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/gorsel/simge-180.png">
   <link rel="preload" href="/yazi/romkom-siyah.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/ana.css?v=6991dcbd">
-  <link rel="stylesheet" href="/oyun.css?v=6991dcbd">
-  <link rel="stylesheet" href="/bolumler.css?v=6991dcbd">
-  <link rel="modulepreload" href="/oyun.js?v=6991dcbd">
-  <link rel="modulepreload" href="/uyum.js?v=6991dcbd">
-  <link rel="modulepreload" href="/baglanti.js?v=6991dcbd">
-  <link rel="modulepreload" href="/katalog.js?v=6991dcbd">
-  <link rel="modulepreload" href="/secim.js?v=6991dcbd">
-  <link rel="modulepreload" href="/hareket.js?v=6991dcbd">
-  <link rel="modulepreload" href="/paylas.js?v=6991dcbd">
-  <link rel="modulepreload" href="/kart.js?v=6991dcbd">
-  <script type="module" src="/sayfa.js?v=6991dcbd"></script>
+  <link rel="stylesheet" href="/ana.css?v=cf8833ec">
+  <link rel="stylesheet" href="/oyun.css?v=cf8833ec">
+  <link rel="stylesheet" href="/bolumler.css?v=cf8833ec">
+  <link rel="modulepreload" href="/oyun.js?v=cf8833ec">
+  <link rel="modulepreload" href="/uyum.js?v=cf8833ec">
+  <link rel="modulepreload" href="/baglanti.js?v=cf8833ec">
+  <link rel="modulepreload" href="/katalog.js?v=cf8833ec">
+  <link rel="modulepreload" href="/secim.js?v=cf8833ec">
+  <link rel="modulepreload" href="/hareket.js?v=cf8833ec">
+  <link rel="modulepreload" href="/paylas.js?v=cf8833ec">
+  <link rel="modulepreload" href="/kart.js?v=cf8833ec">
+  <link rel="modulepreload" href="/sayac.js?v=cf8833ec">
+  <script type="module" src="/sayfa.js?v=cf8833ec"></script>
 </head>
 <body>
   <main>
@@ -302,7 +303,9 @@
       <h2>Yakında.</h2>
       <div class="rk-kapanis-islemler">
         <a class="oyun-dugme birincil" id="basa-don" href="#oyun">Puanlamaya dön</a>
+        <a class="oyun-dugme ikincil" href="https://www.instagram.com/romkom.app/" rel="me noopener">Instagram’da takip et</a>
       </div>
+      <p class="oyun-notu">Sitede yalnızca kaç kişinin oynadığını sayarız. Puanların gönderilmez.</p>
     </div>
     <div class="rk-kapanis-gorsel">
       <img src="/gorsel/eller.webp" width="1170" height="1011" alt="Çay bardaklarını tokuşturan iki el" loading="lazy" decoding="async">

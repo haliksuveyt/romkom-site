@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex">
+  <title>Romkom denemesi</title>
+  <meta name="description" content="Dizi, film ve oyun zevkine göre kiminle konuşurdun?">
+  <meta name="theme-color" content="#e7bfaf">
+  <meta property="og:title" content="Romkom denemesi">
+  <meta property="og:description" content="Dizi, film ve oyun zevkine göre kiminle konuşurdun?">
+  <meta property="og:image" content="https://romkom.app/gorsel/paylasim.jpg">
+  <link rel="icon" type="image/png" sizes="48x48" href="/gorsel/simge-48.png">
+  <link rel="stylesheet" href="/ana.css?v=cf8833ec">
+  <link rel="stylesheet" href="/oyun.css?v=cf8833ec">
+  <link rel="stylesheet" href="/deneme.css?v=cf8833ec">
+  <script type="module" src="/deneme.js?v=cf8833ec"></script>
+</head>
+<body>
+  <main class="deneme cerceve" id="deneme" data-renk="gul">
+    <header class="ust"><span class="logo" role="img" aria-label="Romkom"></span><p id="ilerleme"></p></header>
+
+    <section class="adim" id="giris" hidden>
+      <h1 class="ekran-basligi" tabindex="-1">Zevkine göre kiminle konuşurdun?</h1>
+      <p>20 dizi, film ve oyunu puanla. Yeterince ortak yapım çıkarsa birkaç gün içinde sana altı kişinin kartı gelir, kiminle konuşmak isteyeceğini seçersin. Toplam 10 dakika sürer.</p>
+      <ul>
+        <li>Adın görünmez, seçtiğin rumuz görünür.</li>
+        <li>Kartını gören katılımcılar yalnızca rumuzunu ve beş yapıma verdiğin puanı görür.</li>
+        <li>Puanların siteye kaydedilmez. Cevabını, seni davet eden kişiye sen gönderirsin. Sonuçlar, adın verilmeden bir yapay zekâ aracıyla (Claude) hesaplanır.</li>
+        <li>Cevaplar yalnızca bu denemede kullanılır, deneme bitince silinir. İstediğin an vazgeçebilirsin.</li>
+      </ul>
+      <label class="alan-adi" for="rumuz">Rumuzun</label>
+      <input class="secim-ara" id="rumuz" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Örnek: Limon">
+      <label class="onay"><input type="checkbox" id="onay"> <span>18 yaşından büyüğüm, katılmayı kabul ediyorum.</span></label>
+      <button class="oyun-dugme birincil" id="basla" type="button" disabled>Başla</button>
+    </section>
+
+    <section class="adim" id="puanla" hidden>
+      <h1 class="yapim" id="yapim" tabindex="-1"></h1>
+      <div class="soru-kumanda">
+        <p class="soru-satiri" id="kac">Kaç verirsin?</p>
+        <div class="rakamlar" id="rakamlar" role="group" aria-labelledby="yapim kac"></div>
+        <button class="onceki" id="geri" type="button">Önceki yapım</button>
+        <button class="gec" id="bilmiyorum" type="button">Bilmiyorum</button>
+      </div>
+    </section>
+
+    <section class="adim" id="kartlar" hidden>
+      <h1 class="ekran-basligi" id="tur-baslik" tabindex="-1"></h1>
+      <p>Birini seçmen gerekse hangisiyle konuşurdun? Tanıdığın biri varsa, seçmesen de “Bu kişiyi tanıyorum” kutusunu işaretle.</p>
+      <div class="kisiler" id="kisiler" role="radiogroup" aria-labelledby="tur-baslik"></div>
+      <div class="sorular" id="sorular" hidden>
+        <fieldset id="yazar">
+          <legend>Bu kişiye gerçekten yazar mıydın?</legend>
+          <label><input type="radio" name="yazar" value="1"> Evet</label>
+          <label><input type="radio" name="yazar" value="0"> Hayır</label>
+        </fieldset>
+        <label class="alan-adi" for="mesaj">İlk ne yazardın? <small>İsteğe bağlı</small></label>
+        <input class="secim-ara" id="mesaj" maxlength="140" autocomplete="off">
+      </div>
+      <button class="oyun-dugme birincil" id="tur-bitti" type="button" disabled>Devam et</button>
+    </section>
+
+    <section class="adim" id="tahmin" hidden>
+      <h1 class="ekran-basligi" tabindex="-1">Zevkiniz yüzde kaç uyuyor?</h1>
+      <p>Seçtiğin kişiler için tahminini ver. Emin değilsen dokunmadan geç.</p>
+      <div class="sorular" id="tahminler"></div>
+      <button class="oyun-dugme birincil" id="tahmin-bitti" type="button">Devam et</button>
+    </section>
+
+    <section class="adim" id="son-soru" hidden>
+      <h1 class="ekran-basligi" tabindex="-1">Tanışmak ister misin?</h1>
+      <p>İkiniz de birbirinizi seçip “yazardım” derseniz ve ikiniz de tanışmaya açıksanız size ayrı ayrı sorulur. İkiniz de kabul etmeden iletişim bilgisi paylaşılmaz.</p>
+      <label class="onay"><input type="checkbox" id="haber"> <span>Romkom çıkınca bana haber ver.</span></label>
+      <div class="iki">
+        <button class="oyun-dugme birincil" type="button" value="1">Bana sorulabilir</button>
+        <button class="oyun-dugme ikincil" type="button" value="0">Yalnızca denemeye katılayım</button>
+      </div>
+    </section>
+
+    <section class="adim" id="gonder" hidden>
+      <h1 class="ekran-basligi" id="gonder-baslik" tabindex="-1">Son adım: cevabını gönder.</h1>
+      <p id="gonder-metni"></p>
+      <textarea class="kod" id="kod" rows="4" readonly aria-label="Cevabın"></textarea>
+      <div class="iki">
+        <button class="oyun-dugme birincil" id="paylas" type="button">Gönder</button>
+        <button class="oyun-dugme ikincil" id="kopyala" type="button">Kopyala</button>
+      </div>
+      <p id="durum" role="status"></p>
+    </section>
+
+    <section class="adim" id="hata" hidden>
+      <h1 class="ekran-basligi" tabindex="-1">Bağlantı eksik.</h1>
+      <p>Seni davet eden kişiden bağlantıyı yeniden iste.</p>
+    </section>
+    <noscript><p>Bu sayfa için tarayıcında JavaScript açık olmalı.</p></noscript>
+  </main>
+</body>
+</html>

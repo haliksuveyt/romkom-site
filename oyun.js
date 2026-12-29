@@ -1,5 +1,5 @@
 // Oyunun kuralları ve metinleri; ekrana dokunmaz. Testi: node --test araclar/
-import { uyum } from "./uyum.js?v=6991dcbd";
+import { uyum } from "./uyum.js?v=cf8833ec";
 
 export const HEDEF = 5;
 // Her türün rengi sitenin her yerinde aynıdır (ana.css [data-tur]).

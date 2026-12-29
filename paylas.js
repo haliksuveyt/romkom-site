@@ -1,5 +1,5 @@
 // Paylaşım kartının PNG'si tarayıcıda çizilir; puanlar hiçbir yere gönderilmez.
-import { kartiCiz, KARTLAR } from "./kart.js?v=6991dcbd";
+import { kartiCiz, KARTLAR } from "./kart.js?v=cf8833ec";
 
 const hazir = new Map(); // tur → { dosya, adres }
 let surum = 0; // puan değişince yarım kalan eski çizim yeni görselin yerine geçmesin

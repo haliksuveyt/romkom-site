@@ -1,9 +1,10 @@
-import { HEDEF, KISILER, TUR_RENK, arkadas, bitti, cevapla, geriAl, hedef, karsilastirma, puanNotlari, sonuc, verilen, yapim, yeniOyun } from "./oyun.js?v=6991dcbd";
-import { davetKodu, oku, ozelCoz, ozelDavetKodu, ozelSonucKodu, sonucKodu } from "./baglanti.js?v=6991dcbd";
-import { katalog } from "./katalog.js?v=6991dcbd";
-import { secimiBagla, secimiHazirla } from "./secim.js?v=6991dcbd";
-import * as paylasim from "./paylas.js?v=6991dcbd";
-import { cizimleriBagla, gecis, hareketli, kaydir, yumusakAc } from "./hareket.js?v=6991dcbd";
+import { HEDEF, KISILER, TUR_RENK, arkadas, bitti, cevapla, geriAl, hedef, karsilastirma, puanNotlari, sonuc, verilen, yapim, yeniOyun } from "./oyun.js?v=cf8833ec";
+import { davetKodu, oku, ozelCoz, ozelDavetKodu, ozelSonucKodu, sonucKodu } from "./baglanti.js?v=cf8833ec";
+import { katalog } from "./katalog.js?v=cf8833ec";
+import { say } from "./sayac.js?v=cf8833ec";
+import { secimiBagla, secimiHazirla } from "./secim.js?v=cf8833ec";
+import * as paylasim from "./paylas.js?v=cf8833ec";
+import { cizimleriBagla, gecis, hareketli, kaydir, yumusakAc } from "./hareket.js?v=cf8833ec";
 
 const sec = (id) => document.getElementById(id);
 const alan = sec("oyun");
@@ -94,6 +95,8 @@ function puanVer(puan) {
     return;
   }
   gorselleriIndir();
+  say("basladi");
+  if (oyun.kisi) say("davetten");
   if (kendi()) {
     sec("rakamlar").children[puan - 1].classList.add("secili");
     ilerle();
@@ -141,6 +144,7 @@ function profilleriYaz(kisiler) {
 
 function sonucuAc() {
   sonSonuc = kendi() ? null : sonuc(oyun);
+  if (!gelenSonuc) say("bitirdi");
   yumusak(ekranlar.sonuc, kendi() ? listeyiYaz : sonucuYaz);
   basaDon(sec("sonuc-baslik"));
 }
@@ -346,6 +350,7 @@ async function baglantiyiKopyala() {
     sec("gonder-adres").select();
     oldu = document.execCommand("copy");
   }
+  if (oldu && !oyun.kisi) say("davet");
   sec("gonder-durum").textContent = oldu ? "Bağlantı kopyalandı." : "Kopyalanamadı. Bağlantıya basılı tutup kopyala.";
 }
 
@@ -399,6 +404,7 @@ sec("gonder-kopyala").addEventListener("click", baglantiyiKopyala);
 sec("gonder-paylas").addEventListener("click", async () => {
   try {
     await navigator.share(gonderi);
+    if (!oyun.kisi) say("davet");
   } catch (hata) {
     if (hata.name !== "AbortError") baglantiyiKopyala();
   }
