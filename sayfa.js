@@ -1,10 +1,10 @@
-import { HEDEF, KISILER, TUR_RENK, arkadas, bitti, cevapla, geriAl, hedef, karsilastirma, puanNotlari, sonuc, tercihEt, tercihGerek, tercihOlayi, tercihSatiri, tercihSirasi, verilen, yapim, yeniOyun } from "./oyun.js?v=6123c485";
-import { davetKodu, oku, ozelCoz, ozelDavetKodu, ozelSonucKodu, sonucKodu } from "./baglanti.js?v=6123c485";
-import { katalog } from "./katalog.js?v=6123c485";
-import { say } from "./sayac.js?v=6123c485";
-import { secimiBagla, secimiHazirla } from "./secim.js?v=6123c485";
-import * as paylasim from "./paylas.js?v=6123c485";
-import { cizimleriBagla, gecis, hareketli, kaydir, yumusakAc } from "./hareket.js?v=6123c485";
+import { HEDEF, KISILER, TUR_RENK, arkadas, bitti, cevapla, geriAl, hedef, karsilastirma, puanNotlari, sonuc, tercihEt, tercihGerek, tercihOlayi, tercihSatiri, tercihSirasi, verilen, yapim, yeniOyun } from "./oyun.js?v=23031d27";
+import { davetKodu, oku, ozelCoz, ozelDavetKodu, ozelSonucKodu, sonucKodu } from "./baglanti.js?v=23031d27";
+import { katalog } from "./katalog.js?v=23031d27";
+import { say } from "./sayac.js?v=23031d27";
+import { secimiBagla, secimiHazirla } from "./secim.js?v=23031d27";
+import * as paylasim from "./paylas.js?v=23031d27";
+import { cizimleriBagla, gecis, hareketli, kaydir, yumusakAc } from "./hareket.js?v=23031d27";
 
 const sec = (id) => document.getElementById(id);
 const alan = sec("oyun");

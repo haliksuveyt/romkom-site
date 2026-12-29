@@ -1,12 +1,12 @@
 // Arkadaşla karşılaştırma bağlantısı. Puanlar adresin # sonrasında durur; tarayıcı o kısmı sunucuya göndermez.
-// Biçim: #k=1<puanlar> davet, #k=1<alıcının puanları>-<gönderenin puanları> sonuç. Her yapım bir hane: 0 yok, 1-9, a = 10.
+// Biçim: #k=3<puanlar> davet, #k=3<alıcının puanları>-<gönderenin puanları> sonuç. Her yapım bir hane: 0 yok, 1-9, a = 10.
 // Sonda isteğe bağlı &ad=<ad> olur; yalnız gönderen yazarsa eklenir.
-// Haneler YAPIMLAR'ın sırasını izler: liste ya da sıra değişirse baştaki sürüm (1) artar, yoksa eski bağlantılar yanlış okunur.
+// Haneler YAPIMLAR'ın sırasını izler: liste ya da sıra değişirse baştaki sürüm (3) artar, yoksa eski bağlantılar yanlış okunur. 1, 29 Ara 2026'ya kadarki listeydi; artık açılmaz.
 // Katalogdan seçilen liste: #k=2d<yapım><puan>.… davet, #k=2s<yapım><alıcı><gönderen>.… sonuç. Yapım, Wikidata numarası (36 tabanında).
-import { EN_AZ_ORTAK } from "./uyum.js?v=6123c485";
-import { HEDEF, YAPIMLAR } from "./oyun.js?v=6123c485";
+import { EN_AZ_ORTAK } from "./uyum.js?v=23031d27";
+import { HEDEF, YAPIMLAR } from "./oyun.js?v=23031d27";
 
-const KOD = /^#k=1([0-9a]{9})(?:-([0-9a]{9}))?(?![0-9a-z-])(?:&ad=([^&\s]*))?/;
+const KOD = /^#k=3([0-9a]{15})(?:-([0-9a]{15}))?(?![0-9a-z-])(?:&ad=([^&\s]*))?/;
 
 const kodla = (puanlar) => YAPIMLAR.map((y) => (puanlar[y.id] ?? 0).toString(11)).join("");
 const coz = (kod) => Object.fromEntries(YAPIMLAR.map((y, i) => [y.id, parseInt(kod[i], 11)]).filter(([, p]) => p));
@@ -23,9 +23,9 @@ function adiCoz(ek = "") {
   }
 }
 
-export const davetKodu = (benim, ad = "") => `#k=1${kodla(benim)}${adEki(ad)}`;
+export const davetKodu = (benim, ad = "") => `#k=3${kodla(benim)}${adEki(ad)}`;
 /** Sonucu alan kişi açınca "sen" o olur. */
-export const sonucKodu = (onun, benim, ad = "") => `#k=1${kodla(onun)}-${kodla(benim)}${adEki(ad)}`;
+export const sonucKodu = (onun, benim, ad = "") => `#k=3${kodla(onun)}-${kodla(benim)}${adEki(ad)}`;
 
 const OZEL = /^#k=2([ds])([0-9a-z]+(?:\.[0-9a-z]+)*)(?![0-9a-z])(?:&ad=([^&\s]*))?/;
 const EN_AZ_SECIM = 5, EN_COK_SECIM = 8;

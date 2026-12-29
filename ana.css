@@ -38,6 +38,8 @@
   --yazi-alt-baslik: clamp(1.5rem, calc(1.41667rem + .41667vw), 1.75rem);
   --yazi-liste: clamp(1.75rem, calc(1.58333rem + .83333vw), 2.25rem);
   --yazi-baslik: clamp(2rem, calc(1.83333rem + .83333vw), 2.5rem);
+  --yazi-yapim: clamp(2.25rem, calc(2rem + 1.25vw), 3rem);
+  --yazi-tanitim: clamp(2.125rem, calc(1.75rem + 1.875vw), 3.25rem);
   --yazi-afis: clamp(3.25rem, calc(2.5rem + 3.75vw), 5.5rem);
   --yazi-gosteri: clamp(5.5rem, calc(4.33333rem + 5.83333vw), 9rem);
 
@@ -159,7 +161,7 @@ a:not(.oyun-dugme):active { opacity: .6; }
   background: var(--cizim) 0 0 / 100% 1200% no-repeat;
   image-rendering: pixelated;
 }
-.tur-resim.kucuk { --en: 5rem; background-image: var(--cizim-kucuk); }
+.tur-resim.kucuk { --en: 5rem; flex: none; background-image: var(--cizim-kucuk); }
 .oynuyor .tur-resim { animation: cizim 1.4s steps(12, jump-none) 2; }
 @keyframes cizim { to { background-position-y: 100%; } }
 

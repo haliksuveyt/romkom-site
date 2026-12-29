@@ -76,16 +76,20 @@
   pointer-events: none;
   content: "";
 }
-.soru-giris { display: grid; gap: var(--bos-2); }
+.soru-giris { display: grid; gap: var(--bos-3); }
+.oyun-yonerge { text-wrap: pretty; }
 .oyun-tanitim {
   max-inline-size: 29ch;
-  font: var(--orta) var(--yazi-alt-baslik)/1.12 var(--serif);
-  letter-spacing: -.025em;
+  font: var(--siyah) var(--yazi-tanitim)/1.04 var(--serif);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
+/* Yapım adı oyunun sorusudur; ilk okunan cümle sitenin ne olduğunu söyleyendir. */
 .yapim {
   max-inline-size: 100%;
-  font: var(--siyah) var(--yazi-afis)/.99 var(--serif);
-  letter-spacing: -.055em;
+  font: var(--siyah) var(--yazi-yapim)/1.02 var(--serif);
+  letter-spacing: -.045em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -441,6 +445,8 @@
 .uyum-eksik img { object-fit: contain; object-position: right center; }
 
 @media (min-width: 48rem) {
+  /* Dairenin kenarı, sağ üstteki yazının soluna düşer; yazı iki renge bölünmez. */
+  .oyun::before { clip-path: ellipse(calc(32% + min(var(--icerik) / 2, 50% - var(--kenar)) - 10.5rem) 125% at 18% 0); }
   .oyun {
     /* Renk ayrımı, sağdaki puan çiftinin ortasından geçer. */
     --yanit-ayrimi: calc(75% - max(var(--kenar), (100% - var(--icerik)) / 2) / 2 + var(--bos-2));

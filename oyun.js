@@ -1,30 +1,37 @@
 // Oyunun kuralları ve metinleri; ekrana dokunmaz. Testi: node --test araclar/
-import { EN_AZ_ORTAK, uyum } from "./uyum.js?v=6123c485";
+import { EN_AZ_ORTAK, uyum } from "./uyum.js?v=23031d27";
 
 export const HEDEF = 5;
 // Her türün rengi sitenin her yerinde aynıdır (ana.css [data-tur]).
 export const TUR_RENK = { dizi: "gul", film: "mavi", oyun: "bal" };
 
+// Listeyi Halik seçti (29 Ara 2026); adlar İngilizce. İlk beşi herkese, kalanı izlenmeyenin yerine sorulur.
 // adI / adE: adın belirtme ve yönelme hâli.
 export const YAPIMLAR = [
-  { id: "breaking-bad", ad: "Breaking Bad", tur: "dizi", adI: "Breaking Bad’i", adE: "Breaking Bad’e" },
+  { id: "stranger-things", ad: "Stranger Things", tur: "dizi", adI: "Stranger Things’i", adE: "Stranger Things’e" },
   { id: "interstellar", ad: "Interstellar", tur: "film", adI: "Interstellar’ı", adE: "Interstellar’a" },
-  { id: "ask-i-memnu", ad: "Aşk-ı Memnu", tur: "dizi", adI: "Aşk-ı Memnu’yu", adE: "Aşk-ı Memnu’ya" },
-  { id: "dark", ad: "Dark", tur: "dizi", adI: "Dark’ı", adE: "Dark’a" },
-  { id: "it-takes-two", ad: "It Takes Two", tur: "oyun", adI: "It Takes Two’yu", adE: "It Takes Two’ya" },
-  { id: "game-of-thrones", ad: "Game of Thrones", tur: "dizi", adI: "Game of Thrones’u", adE: "Game of Thrones’a" },
-  { id: "titanic", ad: "Titanic", tur: "film", adI: "Titanic’i", adE: "Titanic’e" },
-  { id: "minecraft", ad: "Minecraft", tur: "oyun", adI: "Minecraft’ı", adE: "Minecraft’a" },
-  { id: "gibi", ad: "Gibi", tur: "dizi", adI: "Gibi’yi", adE: "Gibi’ye" },
+  { id: "red-dead-redemption-2", ad: "Red Dead Redemption 2", tur: "oyun", adI: "Red Dead Redemption 2’yi", adE: "Red Dead Redemption 2’ye" },
+  { id: "lost", ad: "Lost", tur: "dizi", adI: "Lost’u", adE: "Lost’a" },
+  { id: "shawshank", ad: "The Shawshank Redemption", tur: "film", adI: "The Shawshank Redemption’ı", adE: "The Shawshank Redemption’a" },
+  { id: "gta-v", ad: "GTA V", tur: "oyun", adI: "GTA V’i", adE: "GTA V’e" },
+  { id: "dexter", ad: "Dexter", tur: "dizi", adI: "Dexter’ı", adE: "Dexter’a" },
+  { id: "seven", ad: "Seven", tur: "film", adI: "Seven’ı", adE: "Seven’a" },
+  { id: "league-of-legends", ad: "League of Legends", tur: "oyun", adI: "League of Legends’ı", adE: "League of Legends’a" },
+  { id: "the-avengers", ad: "The Avengers", tur: "film", adI: "The Avengers’ı", adE: "The Avengers’a" },
+  { id: "the-witcher-3", ad: "The Witcher 3: Wild Hunt", tur: "oyun", adI: "The Witcher 3: Wild Hunt’ı", adE: "The Witcher 3: Wild Hunt’a" },
+  { id: "person-of-interest", ad: "Person of Interest", tur: "dizi", adI: "Person of Interest’i", adE: "Person of Interest’e" },
+  { id: "infinity-war", ad: "Avengers: Infinity War", tur: "film", adI: "Avengers: Infinity War’u", adE: "Avengers: Infinity War’a" },
+  { id: "counter-strike-2", ad: "Counter-Strike 2", tur: "oyun", adI: "Counter-Strike 2’yi", adE: "Counter-Strike 2’ye" },
+  { id: "the-wire", ad: "The Wire", tur: "dizi", adI: "The Wire’ı", adE: "The Wire’a" },
 ];
 
 const puanla = (...p) => Object.fromEntries(YAPIMLAR.map((y, i) => [y.id, p[i]]));
 
-// Örnek kişiler. Puanları, ziyaretçilerin sonucu üçü arasında dağılsın diye seçildi.
+// Örnek kişiler: Defne dizici, Can filmci, Nisan oyuncu. Puanları, ziyaretçilerin sonucu üçü arasında dağılsın diye seçildi.
 export const KISILER = [
-  { id: "defne", ad: "Defne", adDen: "Defne’den", puanlar: puanla(10, 5, 9, 10, 8, 7, 3, 6, 10) },
-  { id: "can", ad: "Can", adDen: "Can’dan", puanlar: puanla(9, 10, 3, 8, 6, 9, 4, 10, 8) },
-  { id: "nisan", ad: "Nisan", adDen: "Nisan’dan", puanlar: puanla(5, 8, 7, 4, 10, 3, 9, 9, 6) },
+  { id: "defne", ad: "Defne", adDen: "Defne’den", puanlar: puanla(9, 7, 5, 10, 7, 6, 8, 8, 7, 6, 9, 8, 9, 6, 7) },
+  { id: "can", ad: "Can", adDen: "Can’dan", puanlar: puanla(6, 10, 5, 5, 10, 6, 9, 9, 4, 9, 5, 4, 10, 8, 9) },
+  { id: "nisan", ad: "Nisan", adDen: "Nisan’dan", puanlar: puanla(8, 4, 10, 5, 9, 10, 5, 5, 9, 6, 9, 8, 8, 7, 7) },
 ];
 
 /** Bağlantıyla gelen gerçek arkadaş. Ad yazmadıysa "Arkadaşın" denir. Serbest ada Türkçe ek getirilmez. */
