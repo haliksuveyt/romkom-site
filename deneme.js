@@ -73,10 +73,8 @@ if (typeof document !== "undefined") {
     let d = { k: kimlik(), r: "", p: [] };
     try { d = JSON.parse(sessionStorage.getItem(YER)) ?? d; } catch { /* kapalıysa yarım kalan puanlama saklanmaz */ }
     const sakla = () => { try { sessionStorage.setItem(YER, JSON.stringify(d)); } catch { /* aynı */ } };
-    const hazir = () => { sec("basla").disabled = !sec("rumuz").value.trim() || !sec("onay").checked; };
     sec("rumuz").value = d.r;
-    sec("rumuz").addEventListener("input", hazir);
-    sec("onay").addEventListener("change", hazir);
+    sec("giris").addEventListener("input", () => { sec("eksik").textContent = ""; });
     const bitir = () => gonderAc({ v: 1, t: "p", k: d.k, r: d.r, c: cevre, p: d.p.map((x) => x.toString(11)).join("") }, d.r,
       "Aşağıdaki metin puanlarını taşır. Seni davet eden kişiye gönder; kartların ondan gelecek.");
     const yaz = () => {
@@ -95,7 +93,13 @@ if (typeof document !== "undefined") {
     sec("bilmiyorum").addEventListener("click", () => ver(0));
     sec("geri").addEventListener("click", () => { d.p.pop(); sakla(); yaz(); });
     sec("basla").addEventListener("click", () => {
-      d.r = sec("rumuz").value.replace(/[^\p{L}\p{M}\p{N} ]/gu, "").replace(/\s+/g, " ").trim().slice(0, 16) || "Adsız";
+      // Düğme soluk durmaz; eksik olanı söyler ve oraya götürür.
+      const eksik = !/[\p{L}\p{N}]/u.test(sec("rumuz").value) ? ["rumuz", "Önce bir rumuz yaz."] : !sec("onay").checked ? ["onay", "Devam etmek için kutuyu işaretle."] : null;
+      if (eksik) {
+        sec("eksik").textContent = eksik[1];
+        return sec(eksik[0]).focus();
+      }
+      d.r = sec("rumuz").value.replace(/[^\p{L}\p{M}\p{N} ]/gu, "").replace(/\s+/g, " ").trim().slice(0, 16);
       sakla();
       yaz();
     });

@@ -268,4 +268,6 @@
 @media (max-width: 29.98rem) {
   .rk-sss dl { grid-template-columns: minmax(0, 1fr); }
 }
+.sosyal { display: inline-grid; place-items: center; inline-size: var(--dokunma); block-size: var(--dokunma); }
+.sosyal svg { inline-size: 1.75rem; block-size: 1.75rem; }
 .rk-kapanis-metni .oyun-notu { margin-block-start: var(--bos-4); }

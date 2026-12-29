@@ -12,10 +12,10 @@
   <meta property="og:description" content="Dizi, film ve oyun zevkine göre kiminle konuşurdun?">
   <meta property="og:image" content="https://romkom.app/gorsel/paylasim.jpg">
   <link rel="icon" type="image/png" sizes="48x48" href="/gorsel/simge-48.png">
-  <link rel="stylesheet" href="/ana.css?v=1e999dca">
-  <link rel="stylesheet" href="/oyun.css?v=1e999dca">
-  <link rel="stylesheet" href="/deneme.css?v=1e999dca">
-  <script type="module" src="/deneme.js?v=1e999dca"></script>
+  <link rel="stylesheet" href="/ana.css?v=173792d7">
+  <link rel="stylesheet" href="/oyun.css?v=173792d7">
+  <link rel="stylesheet" href="/deneme.css?v=173792d7">
+  <script type="module" src="/deneme.js?v=173792d7"></script>
 </head>
 <body>
   <main class="deneme cerceve" id="deneme" data-renk="gul">
@@ -23,17 +23,17 @@
 
     <section class="adim" id="giris" hidden>
       <h1 class="ekran-basligi" tabindex="-1">Zevkine göre kiminle konuşurdun?</h1>
-      <p>20 dizi, film ve oyunu puanla. Yeterince ortak yapım çıkarsa birkaç gün içinde sana altı kişinin kartı gelir, kiminle konuşmak isteyeceğini seçersin. Toplam 10 dakika sürer.</p>
+      <p>20 dizi, film ve oyunu puanla. Yeterince ortak yapım çıkarsa birkaç gün içinde altı kişinin kartı gelir, kiminle konuşmak isteyeceğini seçersin. Toplam 10 dakika sürer.</p>
       <ul>
-        <li>Adın görünmez, seçtiğin rumuz görünür.</li>
-        <li>Kartını gören katılımcılar yalnızca rumuzunu ve beş yapıma verdiğin puanı görür.</li>
-        <li>Puanların siteye kaydedilmez. Cevabını, seni davet eden kişiye sen gönderirsin. Sonuçlar, adın verilmeden bir yapay zekâ aracıyla (Claude) hesaplanır.</li>
-        <li>Cevaplar yalnızca bu denemede kullanılır, deneme bitince silinir. İstediğin an vazgeçebilirsin.</li>
+        <li>Diğer katılımcılar yalnızca rumuzunu ve beş yapıma verdiğin puanı görür.</li>
+        <li>Puanların siteye kaydedilmez. Cevabını, seni davet eden kişiye sen gönderirsin.</li>
+        <li>Cevaplar deneme bitince silinir. İstediğin an vazgeçebilirsin.</li>
       </ul>
       <label class="alan-adi" for="rumuz">Rumuzun</label>
       <input class="secim-ara" id="rumuz" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Örnek: Limon">
       <label class="onay"><input type="checkbox" id="onay"> <span>18 yaşından büyüğüm, katılmayı kabul ediyorum.</span></label>
-      <button class="oyun-dugme birincil" id="basla" type="button" disabled>Başla</button>
+      <button class="oyun-dugme birincil" id="basla" type="button">Başla</button>
+      <p id="eksik" role="alert"></p>
     </section>
 
     <section class="adim" id="puanla" hidden>
