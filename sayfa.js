@@ -1,14 +1,14 @@
-import { HEDEF, KISILER, TUR_RENK, arkadas, bitti, cevapla, geriAl, hedef, karsilastirma, puanNotlari, sonuc, verilen, yapim, yeniOyun } from "./oyun.js?v=173792d7";
-import { davetKodu, oku, ozelCoz, ozelDavetKodu, ozelSonucKodu, sonucKodu } from "./baglanti.js?v=173792d7";
-import { katalog } from "./katalog.js?v=173792d7";
-import { say } from "./sayac.js?v=173792d7";
-import { secimiBagla, secimiHazirla } from "./secim.js?v=173792d7";
-import * as paylasim from "./paylas.js?v=173792d7";
-import { cizimleriBagla, gecis, hareketli, kaydir, yumusakAc } from "./hareket.js?v=173792d7";
+import { HEDEF, KISILER, TUR_RENK, arkadas, bitti, cevapla, geriAl, hedef, karsilastirma, puanNotlari, sonuc, tercihEt, tercihGerek, tercihOlayi, tercihSatiri, tercihSirasi, verilen, yapim, yeniOyun } from "./oyun.js?v=6123c485";
+import { davetKodu, oku, ozelCoz, ozelDavetKodu, ozelSonucKodu, sonucKodu } from "./baglanti.js?v=6123c485";
+import { katalog } from "./katalog.js?v=6123c485";
+import { say } from "./sayac.js?v=6123c485";
+import { secimiBagla, secimiHazirla } from "./secim.js?v=6123c485";
+import * as paylasim from "./paylas.js?v=6123c485";
+import { cizimleriBagla, gecis, hareketli, kaydir, yumusakAc } from "./hareket.js?v=6123c485";
 
 const sec = (id) => document.getElementById(id);
 const alan = sec("oyun");
-const ekranlar = { soru: sec("soru"), secim: sec("secim"), yanit: sec("yanit"), sonuc: sec("sonuc") };
+const ekranlar = { soru: sec("soru"), secim: sec("secim"), yanit: sec("yanit"), tercih: sec("tercih"), sonuc: sec("sonuc") };
 const defne = KISILER.find((k) => k.id === "defne");
 const pencere = sec("paylasim");
 const gonder = sec("gonder");
@@ -118,14 +118,43 @@ function yanitiYaz(y, puan, onun, yorum) {
   sec("defnenin-puani").textContent = onun;
   sec("karsi-ad").textContent = oyun.kisi ? oyun.kisi.ad : "Defne · Örnek profil";
   sec("yorum").textContent = yorum;
-  sec("sonraki").textContent = bitti(oyun) ? "Sonucu gör" : "Sıradaki";
+  sec("sonraki").textContent = !bitti(oyun) ? "Sıradaki" : tercihGerek(oyun) ? "Devam et" : "Sonucu gör";
   alan.classList.toggle("esit", puan === onun);
   ekranAc("yanit");
 }
 
 function ilerle() {
-  if (bitti(oyun)) sonucuAc();
-  else soruyuAc();
+  if (!bitti(oyun)) soruyuAc();
+  else if (tercihGerek(oyun)) tercihiAc();
+  else sonucuAc();
+}
+
+/** Sonuçtan önce tek soru: puanları görünen üç adsız profilden hangisiyle konuşurdu? */
+let tercihler = [];
+let tercihSayildi = false; // sayfa açılışı başına ilk seçim sayılır
+function tercihiAc() {
+  tercihler = tercihSirasi();
+  const hucre = (tur, metin) => Object.assign(document.createElement(tur), { textContent: metin });
+  yumusak(ekranlar.tercih, () => {
+    sec("tercih-puanlar").replaceChildren(...oyun.yapimlar.filter((y) => y.id in oyun.puanlar).map((y) => {
+      const satir = document.createElement("tr");
+      const ad = hucre("th", y.ad);
+      ad.scope = "row";
+      satir.append(ad, hucre("td", oyun.puanlar[y.id]), ...tercihler.map((k) => hucre("td", k.puanlar[y.id])));
+      return satir;
+    }));
+    sec("duyuru").textContent = "";
+    ekranAc("tercih");
+  });
+  basaDon(sec("tercih-baslik"));
+}
+function tercihVer(id) {
+  if (ekranlar.tercih.hidden || oyun.tercih) return;
+  oyun = tercihEt(oyun, id);
+  const olay = tercihOlayi(oyun);
+  if (olay && !tercihSayildi) say(olay);
+  tercihSayildi = true;
+  sonucuAc();
 }
 
 /** Sonuçtan, karşılaştırmadan ya da sorudan bir önceki yapıma döner. */
@@ -152,7 +181,7 @@ function sonucuAc() {
 /** Kendi listesini puanladı; yüzde ancak arkadaşı puanlayınca çıkar. */
 function listeyiYaz() {
   alan.dataset.uyum = "arkadas";
-  for (const id of ["uyum-ust", "uyum-oran", "uyum-etiket", "uyum-hesap", "uyum-diger", "uyum-eksik", "uyum-kapsam", "ikili", "sonuc-paylas"]) sec(id).hidden = true;
+  for (const id of ["uyum-ust", "uyum-oran", "uyum-etiket", "uyum-hesap", "uyum-diger", "uyum-eksik", "uyum-kapsam", "uyum-tercih", "ikili", "sonuc-paylas"]) sec(id).hidden = true;
   for (const id of ["uyum-birinci", "uyum-ortak", "sonuc-karsilastir", "sonuc-geri", "sonuc-puan-etiketi", "sonuc-puanlar"]) sec(id).hidden = false;
   sec("uyum-kisi").textContent = "Listen hazır.";
   sec("sonuc-baslik").textContent = "Şimdi sıra arkadaşında.";
@@ -177,6 +206,8 @@ function sonucuYaz() {
   sec("sonuc-ilerleme").textContent = ilerleme();
   sec("uyum-ortak").textContent = ilk.satir;
   sec("uyum-ortak").hidden = bilinmiyor || !ilk.satir || !!oyun.kisi; // iki kişide tablo gösterir
+  sec("uyum-tercih").textContent = tercihSatiri(oyun.tercih, kisiler);
+  sec("uyum-tercih").hidden = !sec("uyum-tercih").textContent;
   sec("uyum-eksik").hidden = !bilinmiyor;
   sec("uyum-kapsam").hidden = bilinmiyor || verilen(oyun) >= hedef(oyun);
   sec("uyum-kapsam").textContent = `Sırada yapım kalmadı. Sonuç ${SAYI[verilen(oyun)]} yapıma göre hesaplandı.`;
@@ -364,6 +395,11 @@ sec("rakamlar").addEventListener("click", (olay) => {
 });
 sec("gec").addEventListener("click", () => puanVer(null));
 sec("sonraki").addEventListener("click", ilerle);
+sec("tercih-dugmeler").addEventListener("click", (olay) => {
+  const dugme = olay.target.closest("button");
+  if (dugme) tercihVer(tercihler[Number(dugme.value)].id);
+});
+sec("tercih-hicbiri").addEventListener("click", () => tercihVer(null));
 for (const id of ["onceki", "puani-degistir", "sonuc-geri"]) sec(id).addEventListener("click", geriDon);
 sec("yeniden-basla").addEventListener("click", () => {
   if (location.hash) history.replaceState(null, "", location.pathname);
@@ -390,8 +426,7 @@ secimiBagla({
     soruyuAc();
   },
   vazgecince() {
-    if (bitti(oyun)) sonucuAc();
-    else soruyuAc();
+    ilerle();
   },
 });
 sec("sonuc-karsilastir").addEventListener("click", gonderiyiAc);

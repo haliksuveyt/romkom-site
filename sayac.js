@@ -1,4 +1,4 @@
-// Ziyaret sayacı: yalnız "başladı", "bitirdi", "davet etti", "davetten geldi" sayılır. Puan, ad, çerez ve kimlik gönderilmez.
+// Ziyaret sayacı: yalnız "başladı", "bitirdi", "davet etti", "davetten geldi" ve sorulan profil seçiminin yakınlığı sayılır. Puan, ad, çerez ve kimlik gönderilmez.
 // Adres ve anahtar site/ayar.json "sayac" doluysa uret.py ile yazılır; boşken ve yerelde hiçbir istek çıkmaz.
 export const ADRES = "https://qxirydiaiooykiitofjr.supabase.co";
 export const ANAHTAR = "sb_publishable_euwehWxaTxqkIV0CRowPzA_jhs3E-ch";

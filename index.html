@@ -21,19 +21,19 @@
   <link rel="icon" type="image/png" sizes="48x48" href="/gorsel/simge-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/gorsel/simge-180.png">
   <link rel="preload" href="/yazi/romkom-siyah.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/ana.css?v=173792d7">
-  <link rel="stylesheet" href="/oyun.css?v=173792d7">
-  <link rel="stylesheet" href="/bolumler.css?v=173792d7">
-  <link rel="modulepreload" href="/oyun.js?v=173792d7">
-  <link rel="modulepreload" href="/uyum.js?v=173792d7">
-  <link rel="modulepreload" href="/baglanti.js?v=173792d7">
-  <link rel="modulepreload" href="/katalog.js?v=173792d7">
-  <link rel="modulepreload" href="/secim.js?v=173792d7">
-  <link rel="modulepreload" href="/hareket.js?v=173792d7">
-  <link rel="modulepreload" href="/paylas.js?v=173792d7">
-  <link rel="modulepreload" href="/kart.js?v=173792d7">
-  <link rel="modulepreload" href="/sayac.js?v=173792d7">
-  <script type="module" src="/sayfa.js?v=173792d7"></script>
+  <link rel="stylesheet" href="/ana.css?v=6123c485">
+  <link rel="stylesheet" href="/oyun.css?v=6123c485">
+  <link rel="stylesheet" href="/bolumler.css?v=6123c485">
+  <link rel="modulepreload" href="/oyun.js?v=6123c485">
+  <link rel="modulepreload" href="/uyum.js?v=6123c485">
+  <link rel="modulepreload" href="/baglanti.js?v=6123c485">
+  <link rel="modulepreload" href="/katalog.js?v=6123c485">
+  <link rel="modulepreload" href="/secim.js?v=6123c485">
+  <link rel="modulepreload" href="/hareket.js?v=6123c485">
+  <link rel="modulepreload" href="/paylas.js?v=6123c485">
+  <link rel="modulepreload" href="/kart.js?v=6123c485">
+  <link rel="modulepreload" href="/sayac.js?v=6123c485">
+  <script type="module" src="/sayfa.js?v=6123c485"></script>
 </head>
 <body>
   <main>
@@ -110,6 +110,20 @@
             </div>
           </div>
         </div>
+        <div class="tercih" id="tercih" aria-labelledby="tercih-baslik" hidden>
+          <h2 class="ekran-basligi" id="tercih-baslik" tabindex="-1">Hangisiyle konuşurdun?</h2>
+          <p>Üç örnek profilin aynı yapımlara verdiği puanlar.</p>
+          <table class="ikili">
+            <thead><tr><td></td><th scope="col">Sen</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+            <tbody id="tercih-puanlar"></tbody>
+          </table>
+          <div class="tercih-dugmeler" id="tercih-dugmeler" role="group" aria-labelledby="tercih-baslik">
+            <button type="button" value="0">A</button>
+            <button type="button" value="1">B</button>
+            <button type="button" value="2">C</button>
+          </div>
+          <button class="gec" id="tercih-hicbiri" type="button">Hiçbiri</button>
+        </div>
         <div class="sonuc" id="sonuc" aria-labelledby="sonuc-baslik" hidden>
           <div class="sonuc-afis">
             <div class="uyum-birinci" id="uyum-birinci" data-kisi="can">
@@ -123,6 +137,7 @@
             </div>
             <h2 class="ekran-basligi sonuc-baslik" id="sonuc-baslik" tabindex="-1">İkiniz de Breaking Bad’i çok beğenmişsiniz.</h2>
             <p id="uyum-ortak">5 yapımın 4’ünde aynı fikirdesiniz.</p>
+            <p id="uyum-tercih" hidden></p>
             <table class="ikili" id="ikili" hidden>
               <caption class="ekran-okuyucu">Puanlarınız</caption>
               <thead><tr><td></td><th scope="col">Sen</th><th scope="col" id="ikili-ad">Arkadaşın</th></tr></thead>
@@ -305,7 +320,7 @@
         <a class="oyun-dugme birincil" id="basa-don" href="#oyun">Puanlamaya dön</a>
         <a class="sosyal" href="https://www.instagram.com/romkom.app/" rel="me noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5.75"/><circle cx="12" cy="12" r="4.75"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg></a>
       </div>
-      <p class="oyun-notu">Sitede yalnızca kaç kişinin oynadığını sayarız. Puanların gönderilmez.</p>
+      <p class="oyun-notu">Kaç kişinin oynadığını ve seçilen profilin zevkine ne kadar yakın olduğunu sayarız. Puanların gönderilmez.</p>
     </div>
     <div class="rk-kapanis-gorsel">
       <img src="/gorsel/eller.webp" width="1170" height="1011" alt="Çay bardaklarını tokuşturan iki el" loading="lazy" decoding="async">

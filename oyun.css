@@ -392,6 +392,13 @@
 .ikili small { display: block; font: 400 var(--yazi-kucuk)/1.3 var(--serif); }
 .ikili tbody td { font: var(--siyah) var(--yazi-alt-baslik)/1.1 var(--serif); text-align: end; }
 
+/* Hangisiyle konuşurdun: dört puan sütunu telefona sığar, düğmeler altında. */
+.tercih { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: var(--bos-3); inline-size: min(100%, 36rem); }
+.tercih .ikili thead th { inline-size: 3rem; }
+.tercih-dugmeler { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--bos-2); }
+.tercih-dugmeler button { min-block-size: var(--bos-7); background: var(--murekkep); color: var(--bal); font: var(--siyah) var(--yazi-alt-baslik)/1 var(--serif); }
+.tercih .gec { grid-column: 1; padding-inline-start: var(--bos-5); }
+
 .sonuc-baslik { max-inline-size: 28ch; text-wrap: balance; }
 .sonuc-islemler {
   display: flex;

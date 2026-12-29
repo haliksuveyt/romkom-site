@@ -1,5 +1,5 @@
 // Oyunun kuralları ve metinleri; ekrana dokunmaz. Testi: node --test araclar/
-import { uyum } from "./uyum.js?v=173792d7";
+import { EN_AZ_ORTAK, uyum } from "./uyum.js?v=6123c485";
 
 export const HEDEF = 5;
 // Her türün rengi sitenin her yerinde aynıdır (ana.css [data-tur]).
@@ -49,6 +49,35 @@ export function cevapla(o, puan) {
   if (puan !== null && !(Number.isInteger(puan) && puan >= 1 && puan <= 10)) throw new RangeError(`geçersiz puan: ${puan}`);
   const { [yapim(o).id]: _, ...eski } = o.eski;
   return { ...o, sira: o.sira + 1, puanlar: puan === null ? o.puanlar : { ...o.puanlar, [yapim(o).id]: puan }, eski };
+}
+
+/** "Hangisiyle konuşurdun?": üç örnek profil adsız ve karışık sırada. Bağlantılı oyunda ve az puanda sorulmaz, bir oyunda bir kez sorulur. */
+export const tercihGerek = (o) => !o.kisi && !o.ozel && !o.tercih && verilen(o) >= EN_AZ_ORTAK;
+export function tercihSirasi(rastgele = Math.random) {
+  const sira = [...KISILER];
+  for (let i = sira.length - 1; i > 0; i--) {
+    const j = Math.floor(rastgele() * (i + 1));
+    [sira[i], sira[j]] = [sira[j], sira[i]];
+  }
+  return sira;
+}
+/** id null ise "Hiçbiri". */
+export const tercihEt = (o, id) => ({ ...o, tercih: { id } });
+
+/** Sayaca giden tek bilgi: seçilen profil zevke yakın mı, orta mı, uzak mı. Profiller birbirine yakınsa seçim bir şey anlatmaz, sayılmaz. */
+export function tercihOlayi(o) {
+  const yuzdeler = KISILER.map((k) => [k.id, uyum(o.puanlar, k.puanlar).yuzde]).sort((a, b) => b[1] - a[1]);
+  if (yuzdeler[0][1] - yuzdeler[2][1] < 20) return null;
+  if (o.tercih.id === null) return "secti_hicbiri";
+  const yer = yuzdeler.findIndex(([id]) => id === o.tercih.id);
+  return yuzdeler.filter(([, y]) => y === yuzdeler[yer][1]).length > 1 ? null : ["secti_yakin", "secti_orta", "secti_uzak"][yer];
+}
+
+/** Sonuç ekranında seçilen profilin kim olduğu. */
+export function tercihSatiri(tercih, kisiler) {
+  const k = kisiler.find((x) => x.id === tercih?.id);
+  if (!k || k.yuzde === null) return "";
+  return k === kisiler[0] ? "Seçtiğin profil en yakın çıktı." : `Seçtiğin profil ${k.ad}, zevk uyumunuz %${k.yuzde}.`;
 }
 
 /** Bir önceki yapıma döner. Puanı sayılmaz, yeniden verilince bir kez sayılır. */
